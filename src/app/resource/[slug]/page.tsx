@@ -7,7 +7,7 @@ import { ProjectHero } from "@/components/ProjectHero";
 import { Reveal } from "@/components/Reveal";
 import { SectionNav } from "@/components/SectionNav";
 import { VideoBlock } from "@/components/VideoBlock";
-import { getPost, posts } from "@/lib/data";
+import { getPost, posts, type Post } from "@/lib/data";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -32,6 +32,21 @@ export default function Page({ params }: PageProps<"/resource/[slug]">) {
 // Column positions measured from the reference (as % of the content width)
 const LEFT = "md:ml-[8.5%] md:w-[40%]";
 const RIGHT = "md:ml-[51.3%] md:w-[40%]";
+
+/** Real project images for one slot (stacked, each full width; tall ones are centred and narrower) */
+function Shots({ post, slot }: { post: Post; slot: number }) {
+  const shots = post.gallery?.[slot];
+  if (!shots) return null;
+  return (
+    <div className="mt-[150px] space-y-[clamp(24px,4vw,60px)] max-md:mt-24">
+      {shots.map((s) => (
+        <div key={s.src} className={s.w / s.h < 1 ? "md:mx-auto md:w-[56%]" : ""}>
+          <VideoBlock src={s.src} cover={s.src} alt={s.alt} still ratio={`${s.w} / ${s.h}`} />
+        </div>
+      ))}
+    </div>
+  );
+}
 
 async function Article({
   params,
@@ -58,6 +73,7 @@ async function Article({
         word={post.label.split(" ")[0]}
         client={post.label}
         title={post.title}
+        image={post.hero}
       />
 
       <header className="mt-[60px] flex flex-col gap-8 md:flex-row md:justify-between">
@@ -108,6 +124,9 @@ async function Article({
         </div>
       )}
 
+      {post.gallery ? (
+        <Shots post={post} slot={0} />
+      ) : (
       <div className="mt-[150px]">
         <VideoBlock
           src={`${post.image}-reel`}
@@ -116,6 +135,7 @@ async function Article({
           word={post.label.split(" ")[0]}
         />
       </div>
+      )}
 
       {post.sections.map((s, k) => {
         const left = k % 2 === 0;
@@ -154,7 +174,9 @@ async function Article({
               </Reveal>
             )}
 
-            {k < post.sections.length - 1 && (
+            {post.gallery ? (
+              <Shots post={post} slot={k + 1} />
+            ) : k < post.sections.length - 1 && (
               <div className="mt-[150px]">
                 <VideoBlock
                   src={`${post.image}-wide-${k}`}

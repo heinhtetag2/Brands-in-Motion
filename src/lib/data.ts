@@ -107,7 +107,14 @@ export type Post = {
   cover?: string;
   /** UI/UX case-study details. When present the project page shows the facts and a live-prototype button. */
   ux?: UXCase;
+  /** Real project images. Replaces the animated artwork. */
+  hero?: string;
+  thumb?: string;
+  /** Slot 0 sits above the first section; slot k+1 sits after section k. One wide image per entry. */
+  gallery?: Shot[][];
 };
+
+export type Shot = { src: string; w: number; h: number; alt: string };
 
 export type UXCase = {
   role: string;
@@ -206,6 +213,7 @@ const resetCase: QA[] = [
   },
 ];
 
+
 const raw: Array<[string, string, Category, string?]> = [
   ["Lena Marsh", "Interview Series", "Interview Series"],
   ["From Motion to Identity", "Tips", "Tips"],
@@ -252,7 +260,7 @@ export const posts: Post[] = raw.map(([title, label, category], i) => ({
     "From early sketches to final delivery, this is a look at the decisions — big and small — that shaped the system.",
   ],
   sections: body,
-  ...(slugify(title) === "reset-building-empathy-through-motion" ? { sections: resetCase, ux: resetUX } : {}),
+  ...(slugify(title) === "reset-building-empathy-through-motion" ? { sections: resetCase, ux: resetUX, hero: "/work/reset/hero-original.png", thumb: "/work/reset/hero-original.png" } : {}),
   ...(slugify(title) === "circuit" ? { cover: "/work/circuit-showreel.webp" } : {}),
 }));
 

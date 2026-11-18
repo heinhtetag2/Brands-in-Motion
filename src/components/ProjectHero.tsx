@@ -9,7 +9,7 @@ import { easeExpo } from "./Reveal";
  * Full-bleed project banner: fills the screen width and the height left under the header,
  * with a large two-line title pinned bottom-left (client on top, project name below).
  */
-export function ProjectHero({ seed, word, client, title }: { seed: string; word: string; client: string; title: string }) {
+export function ProjectHero({ seed, word, client, title, image }: { seed: string; word: string; client: string; title: string; image?: string }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   // Slow parallax on the artwork and a gentle fade on the title as you scroll past
@@ -43,7 +43,12 @@ export function ProjectHero({ seed, word, client, title }: { seed: string; word:
         animate={{ scale: 1, clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)" }}
         transition={{ duration: 1.6, ease: easeExpo, clipPath: { duration: 0.8, ease: easeExpo } }}
       >
-        <MotionArt seed={seed} word={word} />
+        {image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={image} alt={title} className="size-full object-cover object-[50%_40%]" />
+        ) : (
+          <MotionArt seed={seed} word={word} />
+        )}
       </motion.div>
 
       {/* Soft shade at the bottom so the title stays readable on any artwork */}

@@ -14,7 +14,12 @@ export function PostCard({ post, index = 0 }: { post: Post; index?: number; prio
         <Link href={`/resource/${post.slug}`} className="group block">
           <FlexImage className="relative aspect-[3/2] overflow-hidden bg-surface">
             <div className="absolute inset-0 transition-transform duration-[1.2s] ease-expo group-hover:scale-[1.04]">
-              <MotionArt seed={post.image} word={post.label.split(" ")[0]} index={index} />
+              {post.thumb ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={post.thumb} alt={post.title} className="size-full object-cover" />
+              ) : (
+                <MotionArt seed={post.image} word={post.label.split(" ")[0]} index={index} />
+              )}
             </div>
           </FlexImage>
         </Link>
