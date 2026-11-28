@@ -120,6 +120,38 @@ export default function About() {
                   </li>
                 ))}
               </ul>
+              {e.projects && e.projects.length > 0 && (
+                <div className="mt-4">
+                  <p className="text-[0.62em] uppercase tracking-[0.06em] text-fg/65">Projects</p>
+                  <ul className="mt-1 space-y-1 text-[0.72em] leading-[1.35]">
+                    {e.projects.map((pr) => {
+                      const line = (
+                        <>
+                          <span className="w-[6em] shrink-0">
+                            <span className="u-hover group-hover:decoration-current">{pr.title}</span>
+                          </span>
+                          <span className="text-fg/65">{pr.type}</span>
+                        </>
+                      );
+                      return (
+                        <li key={pr.title}>
+                          {pr.slug ? (
+                            <Link href={`/resource/${pr.slug}`} className="group inline-flex items-baseline">
+                              {line}
+                            </Link>
+                          ) : pr.url ? (
+                            <a href={pr.url} target="_blank" rel="noopener noreferrer" className="group inline-flex items-baseline">
+                              {line}
+                            </a>
+                          ) : (
+                            <span className="inline-flex items-baseline">{line}</span>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
               <ul className="mt-4 flex flex-wrap gap-2 text-[0.6em] leading-[1.3]">
                 {e.outcomes.map((o) => (
                   <li

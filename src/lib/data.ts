@@ -70,6 +70,14 @@ export const profile = {
         "Prototypes and validates ideas early with AI-assisted tools, then iterates with real user feedback",
         "Pinpoints user problems and solves them fast, balancing user needs with business goals",
       ],
+      // Projects done here. `slug` links to a case study at /resource/<slug>; `url` opens an outside page (e.g. the app store).
+      projects: [
+        { title: "CardNet", type: "Digital business cards", url: "https://apps.apple.com/us/app/cardnet-digital-business-card/id6783238349" },
+        { title: "TuTuStay", type: "Hotel booking", url: "https://apps.apple.com/us/app/tutustay/id6753931393" },
+        { title: "AMU", type: "Travel booking", url: "https://apps.apple.com/us/app/amu-travel-booking/id6749428154" },
+        { title: "라베온", type: "Golf club management", url: "https://apps.apple.com/us/app/%EB%9D%BC%EB%B2%A0%EC%98%A8/id6786266195" },
+        { title: "JoanX", type: "Kids app", url: "https://play.google.com/store/apps/details?id=com.joanx.kids" },
+      ] as Array<{ title: string; type: string; slug?: string; url?: string }>,
       outcomes: ["90% faster design-to-dev handoff", "Owns both design and front-end (UX + Dev), so nothing is lost in handoff", "20+ products launched"],
     },
     {
@@ -112,6 +120,8 @@ export type Post = {
   thumb?: string;
   /** Slot 0 sits above the first section; slot k+1 sits after section k. One wide image per entry. */
   gallery?: Shot[][];
+  /** Real image for the wide block after section k (keeps the animated art elsewhere) */
+  wide?: Record<number, Shot>;
 };
 
 export type Shot = { src: string; w: number; h: number; alt: string };
@@ -260,7 +270,7 @@ export const posts: Post[] = raw.map(([title, label, category], i) => ({
     "From early sketches to final delivery, this is a look at the decisions — big and small — that shaped the system.",
   ],
   sections: body,
-  ...(slugify(title) === "reset-building-empathy-through-motion" ? { sections: resetCase, ux: resetUX, hero: "/work/reset/hero-original.png", thumb: "/work/reset/hero-original.png" } : {}),
+  ...(slugify(title) === "reset-building-empathy-through-motion" ? { sections: resetCase, ux: resetUX, hero: "/work/reset/hero-original.png", thumb: "/work/reset/hero-original.png", wide: { 0: { src: "/work/reset/foldable-duo.png", w: 1461, h: 1077, alt: "A foldable phone on a dark studio gradient" } } } : {}),
   ...(slugify(title) === "circuit" ? { cover: "/work/circuit-showreel.webp" } : {}),
 }));
 

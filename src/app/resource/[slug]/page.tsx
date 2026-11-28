@@ -178,10 +178,19 @@ async function Article({
               <Shots post={post} slot={k + 1} />
             ) : k < post.sections.length - 1 && (
               <div className="mt-[150px]">
-                <VideoBlock
-                  src={`${post.image}-wide-${k}`}
-                  word={post.label.split(" ")[0]}
-                />
+                {post.wide?.[k] ? (
+                  <VideoBlock
+                    src={post.wide[k].src}
+                    cover={post.wide[k].src}
+                    alt={post.wide[k].alt}
+                    still
+                  />
+                ) : (
+                  <VideoBlock
+                    src={`${post.image}-wide-${k}`}
+                    word={post.label.split(" ")[0]}
+                  />
+                )}
               </div>
             )}
           </section>
