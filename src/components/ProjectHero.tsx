@@ -9,7 +9,22 @@ import { easeExpo } from "./Reveal";
  * Full-bleed project banner: fills the screen width and the height left under the header,
  * with a large two-line title pinned bottom-left (client on top, project name below).
  */
-export function ProjectHero({ seed, word, client, title, image }: { seed: string; word: string; client: string; title: string; image?: string }) {
+export function ProjectHero({
+  seed,
+  word,
+  client,
+  title,
+  image,
+  focusXl,
+}: {
+  seed: string;
+  word: string;
+  client: string;
+  title: string;
+  image?: string;
+  /** Optional crop position for desktop (xl+) only, as CSS object-position, e.g. "50% 15%" */
+  focusXl?: string;
+}) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   // Slow parallax on the artwork and a gentle fade on the title as you scroll past
@@ -45,7 +60,12 @@ export function ProjectHero({ seed, word, client, title, image }: { seed: string
       >
         {image ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={image} alt={title} className="size-full object-cover object-[50%_40%]" />
+          <img
+            src={image}
+            alt={title}
+            className="size-full object-cover object-[50%_40%] xl:[object-position:var(--focus-xl,50%_40%)]"
+            style={focusXl ? ({ "--focus-xl": focusXl } as React.CSSProperties) : undefined}
+          />
         ) : (
           <MotionArt seed={seed} word={word} />
         )}

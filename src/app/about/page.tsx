@@ -59,18 +59,20 @@ export default function About() {
 
       <div className="mt-[57px] flex flex-col gap-10 max-md:mt-16 md:flex-row md:items-start md:gap-0">
         {/* Portrait: a modest 4:5 window that wipes in like the site's other images */}
-        <FlexImage className="w-[58%] max-w-[300px] md:ml-[4.2%] md:w-[24%] md:max-w-none">
-          <Image
-            src="/work/hein-portrait-2.jpg"
-            alt={`${site.name}, ${site.roleInline}, sitting by a window`}
-            width={900}
-            height={1125}
-            sizes="(min-width: 768px) 24vw, 58vw"
-            className="block h-auto w-full"
-            priority
-          />
+        <FlexImage className="w-[48%] max-w-[250px] md:ml-[4.2%] md:w-[19%] md:max-w-none">
+          {/* Tall pill: same width as before, 3:5 so the sides run straight between the round ends */}
+          <div className="relative aspect-[3/5] w-full overflow-hidden rounded-full">
+            <Image
+              src="/work/hein-portrait-2.jpg"
+              alt={`${site.name}, ${site.roleInline}, sitting by a window`}
+              fill
+              sizes="(min-width: 768px) 19vw, 48vw"
+              className="object-cover object-[58%_50%]"
+              priority
+            />
+          </div>
         </FlexImage>
-        <div className="t-lg space-y-[0.66em] md:ml-[22.2%] md:w-[41%]">
+        <div className="t-lg space-y-[0.66em] md:ml-[27.2%] md:w-[41%]">
           {about.intro.map((p) => (
             <Reveal key={p}>
               <p>{p}</p>
@@ -122,7 +124,7 @@ export default function About() {
               </ul>
               {e.projects && e.projects.length > 0 && (
                 <div className="mt-4">
-                  <p className="text-[0.62em] uppercase tracking-[0.06em] text-fg/65">Projects</p>
+                  <p className="text-[0.62em] uppercase tracking-[0.06em] text-fg/65">{e.projectsLabel ?? "Projects"}</p>
                   <ul className="mt-1 space-y-1 text-[0.72em] leading-[1.35]">
                     {e.projects.map((pr) => {
                       const line = (
@@ -150,6 +152,9 @@ export default function About() {
                       );
                     })}
                   </ul>
+                  {e.projectsNote && (
+                    <p className="mt-2 text-[0.72em] leading-[1.35] text-fg/65">{e.projectsNote}</p>
+                  )}
                 </div>
               )}
               <ul className="mt-4 flex flex-wrap gap-2 text-[0.6em] leading-[1.3]">

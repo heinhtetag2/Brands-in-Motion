@@ -74,6 +74,7 @@ async function Article({
         client={post.label}
         title={post.title}
         image={post.hero}
+        focusXl={post.heroFocusXl}
       />
 
       <header className="mt-[60px] flex flex-col gap-8 md:flex-row md:justify-between">
@@ -130,8 +131,10 @@ async function Article({
       <div className="mt-[150px]">
         <VideoBlock
           src={`${post.image}-reel`}
-          caption={`Showreel — ${post.label}`}
-          cover={post.cover}
+          caption={post.reel?.caption ?? `Showreel — ${post.label}`}
+          cover={post.reel?.poster ?? post.cover}
+          video={post.reel?.src}
+          ratio={post.reel ? `${post.reel.w} / ${post.reel.h}` : undefined}
           word={post.label.split(" ")[0]}
         />
       </div>

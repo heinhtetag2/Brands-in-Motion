@@ -38,7 +38,7 @@ Profile: ${profile.summary}
 More about ${site.name}: ${profile.notes.join(" ")}
 Services (answer service questions with this short list, UI/UX design first): ${profile.services.map((x) => `${x.title}: ${x.text}`).join(" | ")}
 Skills: ${Object.entries(profile.skills).map(([g, s]) => `${g}: ${s.join(", ")}`).join(" | ")}
-Experience: ${profile.experience.map((e) => `${e.role}, ${e.company} (${e.period}): ${e.text}${e.projects?.length ? ` Projects: ${e.projects.map((p) => `${p.title} (${p.type})${p.slug ? ` at /resource/${p.slug}` : p.url ? ` at ${p.url}` : ""}`).join("; ")}.` : ""} Outcomes: ${e.outcomes.join("; ")}`).join(" | ")}
+Experience: ${profile.experience.map((e) => `${e.role}, ${e.company} (${e.period}): ${e.text}${e.projects?.length ? ` Projects: ${e.projects.map((p) => `${p.title} (${p.type})${p.slug ? ` at /resource/${p.slug}` : p.url ? ` at ${p.url}` : ""}`).join("; ")}.${e.projectsNote ? ` ${e.projectsNote}` : ""}` : ""} Outcomes: ${e.outcomes.join("; ")}`).join(" | ")}
 Numbers: ${profile.numbers.years}+ years designing, ${profile.numbers.projects}+ projects shipped, ${profile.numbers.clients}+ clients, ${profile.numbers.industries} industries, ${profile.numbers.countries} countries
 Links: LinkedIn ${site.linkedin}, Instagram ${site.instagram}, Medium ${site.medium}, Telegram ${site.telegram}
 Personal details: based in ${profile.location}; speaks ${profile.languages.join(" and ")}; ${profile.availability}. Tools used: ${profile.tools.join(", ")}. How ${site.name} works with AI: ${profile.aiMethod}

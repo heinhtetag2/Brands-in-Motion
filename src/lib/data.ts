@@ -78,6 +78,9 @@ export const profile = {
         { title: "라베온", type: "Golf club management", url: "https://apps.apple.com/us/app/%EB%9D%BC%EB%B2%A0%EC%98%A8/id6786266195" },
         { title: "JoanX", type: "Kids app", url: "https://play.google.com/store/apps/details?id=com.joanx.kids" },
       ] as Array<{ title: string; type: string; slug?: string; url?: string }>,
+      // Heading and closing line for the list, so it reads as a sample, not everything
+      projectsLabel: "A few live in app stores",
+      projectsNote: "Plus many more built for clients, not all public.",
       outcomes: ["90% faster design-to-dev handoff", "Owns both design and front-end (UX + Dev), so nothing is lost in handoff", "20+ products launched"],
     },
     {
@@ -111,12 +114,16 @@ export type Post = {
   tags: string[];
   intro: string[];
   sections: QA[];
+  /** Real video for the showreel block (plays muted on a loop) */
+  reel?: { src: string; w: number; h: number; caption?: string; poster?: string };
   /** Optional real image for the showreel block (a path under /public); otherwise animated art is used */
   cover?: string;
   /** UI/UX case-study details. When present the project page shows the facts and a live-prototype button. */
   ux?: UXCase;
   /** Real project images. Replaces the animated artwork. */
   hero?: string;
+  /** Desktop-only crop of the hero (CSS object-position, e.g. "50% 15%"). Default "50% 40%". */
+  heroFocusXl?: string;
   thumb?: string;
   /** Slot 0 sits above the first section; slot k+1 sits after section k. One wide image per entry. */
   gallery?: Shot[][];
@@ -270,7 +277,7 @@ export const posts: Post[] = raw.map(([title, label, category], i) => ({
     "From early sketches to final delivery, this is a look at the decisions — big and small — that shaped the system.",
   ],
   sections: body,
-  ...(slugify(title) === "reset-building-empathy-through-motion" ? { sections: resetCase, ux: resetUX, hero: "/work/reset/hero-original.png", thumb: "/work/reset/hero-original.png", wide: { 0: { src: "/work/reset/scrollbook-screens.png", w: 5408, h: 3040, alt: "ScrollBook app screens: shelf, sign-up, story reader and search" } } } : {}),
+  ...(slugify(title) === "reset-building-empathy-through-motion" ? { sections: resetCase, ux: resetUX, hero: "/work/reset/cover-duo-hand.png", heroFocusXl: "50% 22%", reel: { src: "/work/reset/presentation.mp4", w: 2560, h: 1920, poster: "/work/reset/presentation-poster.jpg" }, thumb: "/work/reset/cover-duo-hand.png", wide: { 0: { src: "/work/reset/scrollbook-screens.png", w: 5408, h: 3040, alt: "ScrollBook app screens: shelf, sign-up, story reader and search" } } } : {}),
   ...(slugify(title) === "circuit" ? { cover: "/work/circuit-showreel.webp" } : {}),
 }));
 
