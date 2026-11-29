@@ -47,7 +47,7 @@ async function JobDetail({ params }: { params: PageProps<"/jobs/[slug]">["params
             </div>
             <p className="text-xl">{job.company}</p>
           </Reveal>
-          <SplitText text={job.title} className="mt-6 text-[clamp(2.6rem,6vw,5.6rem)] leading-[0.98] tracking-[-0.015em]" />
+          <SplitText text={job.title} className="mt-6 text-[clamp(2.44rem,5.64vw,5.26rem)] leading-[0.98] tracking-[-0.015em]" />
           <div className="mt-14 space-y-6 text-xl leading-relaxed text-fg/80">
             {job.description.map((p, i) => (
               <Reveal key={i} delay={i * 0.06}>

@@ -10,7 +10,7 @@ import {
 } from "motion/react";
 import { useEffect, useState } from "react";
 import { findMenu, site } from "@/lib/data";
-import { useAIPanel } from "./AIPanel";
+import { EscKey, LLM_NAME, ShortcutHint, useAIPanel } from "./AIPanel";
 import { useCart } from "./Cart";
 import { easeExpo } from "./Reveal";
 
@@ -162,14 +162,14 @@ export function Header() {
 
   // Sparkle button that opens the AI panel on the right
   const aiButton = (
-    <div className="relative">
+    <div className="group/hint relative">
       <button
         onClick={() => {
           dismissTip();
           ai.toggle();
         }}
-        title="Ask my AI"
-        aria-label={ai.open ? "Close assistant" : "Ask the assistant"}
+        aria-label={ai.open ? "Close assistant (shortcut: press Escape twice)" : "Ask the assistant (shortcut: press Escape twice)"}
+        aria-keyshortcuts="Escape Escape"
         aria-pressed={ai.open}
         className="group grid size-8 place-items-center"
       >
@@ -205,11 +205,14 @@ export function Header() {
         )}
       </button>
 
+      {/* Hover hint with the keyboard shortcut (desktop only; hidden while the welcome tip shows) */}
+      {!tip && <ShortcutHint label={ai.open ? `Close ${LLM_NAME}` : `Ask ${LLM_NAME}`} className="top-[calc(100%+10px)] text-[12px]" />}
+
       <AnimatePresence>
         {tip && !ai.open && (
           <motion.div
             role="status"
-            className="absolute right-[-6px] top-[calc(100%+14px)] z-[60] w-[250px] origin-top-right rounded-[16px] bg-fg px-4 py-3.5 text-[14px] leading-[1.35] text-bg max-md:w-[230px]"
+            className="absolute right-[-6px] top-[calc(100%+14px)] z-[60] w-[250px] origin-top-right rounded-[16px] bg-fg px-4 py-3.5 text-[13px] leading-[1.35] text-bg max-md:w-[230px]"
             initial={{ opacity: 0, y: -8, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.96 }}
@@ -241,6 +244,10 @@ export function Header() {
             <p className="mt-1 opacity-75">
               Curious about my work, skills or how to hire me? Ask here and get
               an answer straight away.
+            </p>
+            <p className="mt-2 flex items-center gap-1 opacity-75 max-md:hidden">
+              Shortcut: press <EscKey />
+              <EscKey /> anytime
             </p>
             <button
               onClick={() => {
@@ -424,7 +431,7 @@ export function Header() {
             <AnimatePresence mode="wait" initial={false}>
               <motion.ul
                 key={findOpen ? "find" : "main"}
-                className="space-y-[0.28em] text-[clamp(2rem,8.6vw,3rem)] leading-[1.15] tracking-[-0.01em]"
+                className="space-y-[0.28em] text-[clamp(1.88rem,8.08vw,2.82rem)] leading-[1.15] tracking-[-0.01em]"
                 initial={{ opacity: 0, x: findOpen ? 24 : -24 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: findOpen ? -24 : 24 }}

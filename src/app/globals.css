@@ -48,7 +48,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.15;
   font-weight: 300;
   letter-spacing: 0;
@@ -123,7 +123,7 @@ body {
   border-radius: 300px;
   padding: 1.175em 1.6em;
   white-space: nowrap;
-  font-size: clamp(1rem, 1.37vw, 1.5rem);
+  font-size: clamp(0.94rem, 1.29vw, 1.41rem);
   line-height: 1;
 }
 .pill .arrow {
@@ -157,12 +157,12 @@ body {
 }
 
 /* Type scale measured from the reference at 1440px, scaled with the viewport */
-.t-h1 { font-size: clamp(2.2rem, 4.85vw, 6rem); line-height: 0.968; letter-spacing: 0; }
-.t-h2 { font-size: clamp(1.9rem, 3.65vw, 4.5rem); line-height: 1.1; letter-spacing: 0; }
-.t-h3 { font-size: clamp(1.4rem, 2.15vw, 2.6rem); line-height: 1.1; letter-spacing: 0; }
-.t-lg { font-size: clamp(1.2rem, 1.85vw, 2.2rem); line-height: 1.15; letter-spacing: 0; }
-.t-nav { font-size: clamp(1.05rem, 1.35vw, 1.45rem); line-height: 1.1; }
-.t-sm { font-size: 13.5px; letter-spacing: 0.02em; text-transform: uppercase; }
+.t-h1 { font-size: clamp(2.07rem, 4.56vw, 5.64rem); line-height: 0.968; letter-spacing: 0; }
+.t-h2 { font-size: clamp(1.79rem, 3.43vw, 4.23rem); line-height: 1.1; letter-spacing: 0; }
+.t-h3 { font-size: clamp(1.32rem, 2.02vw, 2.44rem); line-height: 1.1; letter-spacing: 0; }
+.t-lg { font-size: clamp(1.13rem, 1.74vw, 2.07rem); line-height: 1.15; letter-spacing: 0; }
+.t-nav { font-size: clamp(0.99rem, 1.27vw, 1.36rem); line-height: 1.1; }
+.t-sm { font-size: 12.5px; letter-spacing: 0.02em; text-transform: uppercase; }
 .gutter { padding-left: 4vw; padding-right: 4vw; }
 
 /* Plain underline on hover, like the reference (border fades in over 300ms) */

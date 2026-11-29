@@ -31,7 +31,7 @@ export function ContactPageForm() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: easeExpo }}
         >
-          <p className="text-[clamp(1.8rem,3vw,2.8rem)]">Thanks, your message is on its way.</p>
+          <p className="text-[clamp(1.69rem,2.82vw,2.63rem)]">Thanks, your message is on its way.</p>
           <p className="mt-4 text-muted">I read every message and will reply to your email soon.</p>
         </motion.div>
       ) : (

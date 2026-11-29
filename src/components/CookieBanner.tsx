@@ -57,7 +57,7 @@ export function CookieBanner() {
             // Full pill while closed; softer corners when the list opens so nothing gets clipped
             style={{ borderRadius: manage ? 28 : 24 }}
             transition={{ duration: 0.45, ease: easeExpo }}
-            className="pointer-events-auto w-full max-w-[520px] overflow-hidden border border-line bg-bg text-[15px] text-fg"
+            className="pointer-events-auto w-full max-w-[520px] overflow-hidden border border-line bg-bg text-[14px] text-fg"
           >
             <AnimatePresence initial={false}>
               {manage && (

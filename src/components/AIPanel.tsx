@@ -20,6 +20,28 @@ export function useAIPanel() {
   return c;
 }
 
+/** Small dark hover label for an icon button, with the Esc Esc shortcut. Put it inside a `group/hint relative` wrapper. */
+export function ShortcutHint({ label, shortcut = true, className = "" }: { label: string; shortcut?: boolean; className?: string }) {
+  return (
+    <span
+      role="tooltip"
+      className={`pointer-events-none absolute right-0 top-[calc(100%+8px)] z-[60] flex items-center gap-1.5 whitespace-nowrap rounded-full bg-fg px-3 py-1.5 text-[11.5px] leading-none text-bg opacity-0 transition-opacity duration-300 group-hover/hint:opacity-100 group-focus-within/hint:opacity-100 max-md:hidden ${className}`}
+    >
+      {label}
+      {shortcut && (
+        <span className="flex items-center gap-0.5 opacity-75">
+          <EscKey />
+          <EscKey />
+        </span>
+      )}
+    </span>
+  );
+}
+
+export function EscKey() {
+  return <kbd className="rounded-[4px] border border-bg/40 px-1 py-px font-sans text-[10px] leading-none">Esc</kbd>;
+}
+
 /** Holds the open state, shifts the page over on desktop, and renders the panel. */
 export function AIPanelProvider({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -31,8 +53,19 @@ export function AIPanelProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.style.setProperty("--ai-w", open ? `${PANEL_W}px` : "0px");
   }, [open]);
 
+  // Pressing Esc twice quickly opens the panel from anywhere, and closes it again
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    let lastEsc = 0;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.repeat) return;
+      const now = Date.now();
+      if (now - lastEsc < 450) {
+        setOpen((v) => !v);
+        lastEsc = 0;
+      } else {
+        lastEsc = now;
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
@@ -102,6 +135,7 @@ function Panel({ onClose, quote, onClearQuote }: { onClose: () => void; quote: s
       <div className="flex h-[var(--header-h)] shrink-0 items-center justify-between px-6">
         <p className="t-nav">{LLM_NAME}</p>
         <div className="flex items-center gap-1">
+          <span className="group/hint relative">
           <button
             className={icon}
             aria-label="Start over"
@@ -115,11 +149,16 @@ function Panel({ onClose, quote, onClearQuote }: { onClose: () => void; quote: s
               <path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" />
             </svg>
           </button>
-          <button className={icon} aria-label="Close assistant" onClick={onClose}>
-            <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-              <path d="M5 5l14 14M19 5 5 19" />
-            </svg>
-          </button>
+            <ShortcutHint label="Start over" shortcut={false} />
+          </span>
+          <span className="group/hint relative">
+            <button className={icon} aria-label="Close assistant (shortcut: press Escape twice)" aria-keyshortcuts="Escape Escape" onClick={onClose}>
+              <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M5 5l14 14M19 5 5 19" />
+              </svg>
+            </button>
+            <ShortcutHint label="Close" />
+          </span>
         </div>
       </div>
 
@@ -183,7 +222,7 @@ function Panel({ onClose, quote, onClearQuote }: { onClose: () => void; quote: s
                 ))}
               </div>
             )}
-            {error && <p className="rounded-[12px] bg-surface px-3.5 py-2.5 text-[15px] text-fg/70">{errorText(error)}</p>}
+            {error && <p className="rounded-[12px] bg-surface px-3.5 py-2.5 text-[14px] text-fg/70">{errorText(error)}</p>}
           </div>
         )}
       </div>
@@ -199,8 +238,8 @@ function Panel({ onClose, quote, onClearQuote }: { onClose: () => void; quote: s
             transition={{ duration: 0.4, ease: easeExpo }}
           >
             <div className="mb-2 flex items-start gap-3 bg-surface px-4 py-3 text-fg/70">
-              <span aria-hidden="true" className="font-serif text-[28px] leading-[0.8]">“</span>
-              <p className="line-clamp-3 min-w-0 flex-1 text-[15px] leading-[1.4]">{quote}</p>
+              <span aria-hidden="true" className="font-serif text-[26.5px] leading-[0.8]">“</span>
+              <p className="line-clamp-3 min-w-0 flex-1 text-[14px] leading-[1.4]">{quote}</p>
               <button onClick={onClearQuote} className="shrink-0 text-fg/50 hover:text-fg" aria-label="Remove quote">
                 ✕
               </button>
@@ -261,7 +300,7 @@ function AssistantMessage({ text, onAsk, done }: { text: string; onAsk: (q: stri
             >
               <button
                 onClick={() => onAsk(q)}
-                className="group flex items-start gap-2 text-left text-[15px] text-fg/60 transition-colors hover:text-fg"
+                className="group flex items-start gap-2 text-left text-[14px] text-fg/60 transition-colors hover:text-fg"
               >
                 <span aria-hidden="true" className="transition-transform duration-500 ease-expo group-hover:translate-x-1">
                   ↳
@@ -285,8 +324,8 @@ function UserBubble({ text }: { text: string }) {
   return (
     <div className="flex max-w-[90%] flex-col items-end gap-2">
       <div className="flex gap-3 bg-surface px-4 py-3 text-fg/60">
-        <span aria-hidden="true" className="font-serif text-[28px] leading-[0.8]">“</span>
-        <p className="line-clamp-4 text-[15px] leading-[1.4]">{m[1]}</p>
+        <span aria-hidden="true" className="font-serif text-[26.5px] leading-[0.8]">“</span>
+        <p className="line-clamp-4 text-[14px] leading-[1.4]">{m[1]}</p>
       </div>
       <p className="rounded-[16px] bg-surface px-3.5 py-2">{m[2]}</p>
     </div>

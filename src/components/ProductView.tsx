@@ -47,7 +47,7 @@ export function ProductView({ p }: { p: Product }) {
       <div className="md:col-span-4 md:col-start-9">
         <div className="md:sticky md:top-32">
           <p className="text-sm uppercase tracking-[0.06em] text-muted">{p.category}</p>
-          <SplitText text={p.name} className="mt-3 text-[clamp(2.2rem,4vw,3.6rem)] leading-[1] tracking-[-0.01em]" />
+          <SplitText text={p.name} className="mt-3 text-[clamp(2.07rem,3.76vw,3.38rem)] leading-[1] tracking-[-0.01em]" />
           <Reveal delay={0.15}>
             <Price p={p} className="mt-4 block text-2xl" />
             <p className="mt-6 text-lg leading-relaxed text-fg/80">{p.description}</p>

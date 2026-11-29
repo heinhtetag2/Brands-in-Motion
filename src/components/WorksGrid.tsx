@@ -15,7 +15,7 @@ export function WorksGrid({ posts }: { posts: Post[] }) {
       {/* Grey rule 103px under the intro, filters 128px below it (same rhythm as the reference pages) */}
       <hr className="mt-[103px] border-[#808080] max-md:mt-16" />
       <section className="mt-[128px] max-md:mt-12">
-        <ul className="flex flex-wrap text-[14.4px] uppercase leading-[1.2]">
+        <ul className="flex flex-wrap text-[13.5px] uppercase leading-[1.2]">
           {categories.map((t, i) => (
             <Fragment key={t}>
               <li className="whitespace-nowrap">

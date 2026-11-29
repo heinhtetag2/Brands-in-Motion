@@ -116,7 +116,7 @@ export function AskAI() {
             style={{ borderRadius: 24 }}
             transition={{ duration: 0.6, ease: easeExpo }}
             onClick={() => inputRef.current?.focus()}
-            className={`pointer-events-auto max-w-full overflow-hidden border border-line bg-bg text-[15px] text-fg ${active ? "" : "cursor-pointer"}`}
+            className={`pointer-events-auto max-w-full overflow-hidden border border-line bg-bg text-[14px] text-fg ${active ? "" : "cursor-pointer"}`}
           >
             {/* Conversation */}
             <AnimatePresence initial={false}>
@@ -129,7 +129,7 @@ export function AskAI() {
                   transition={{ duration: 0.5, ease: easeExpo }}
                   className="overflow-hidden"
                 >
-                  <div className="flex items-center justify-between border-b border-line px-4 py-2 text-[13px]">
+                  <div className="flex items-center justify-between border-b border-line px-4 py-2 text-[12px]">
                     <span className="text-muted">Ask about this site</span>
                     <div className="flex gap-4">
                       <button
@@ -188,7 +188,7 @@ export function AskAI() {
                       </div>
                     )}
 
-                    {error && <p className="rounded-[12px] bg-surface px-3 py-2 text-[14px] text-fg/70">{errorText(error)}</p>}
+                    {error && <p className="rounded-[12px] bg-surface px-3 py-2 text-[13px] text-fg/70">{errorText(error)}</p>}
                   </div>
                 </motion.div>
               )}
@@ -211,7 +211,7 @@ export function AskAI() {
                         key={s}
                         onMouseDown={(e) => e.preventDefault()}
                         onClick={() => ask(s)}
-                        className="rounded-full border border-line px-3 py-1 text-[13px] leading-none transition-colors hover:border-fg hover:bg-fg hover:text-bg"
+                        className="rounded-full border border-line px-3 py-1 text-[12px] leading-none transition-colors hover:border-fg hover:bg-fg hover:text-bg"
                       >
                         {s}
                       </button>
