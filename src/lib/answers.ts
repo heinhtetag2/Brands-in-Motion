@@ -1,4 +1,4 @@
-import { about, jobs, money, posts, products, profile, site } from "@/lib/data";
+import { about, jobs, money, posts, products, profile, site, type Post } from "@/lib/data";
 
 /**
  * Built-in answers written from the site's own content (lib/data.ts). Used by /api/chat when no
@@ -57,7 +57,7 @@ const topics: Topic[] = [
       `AI is central to how ${first} works. ${first} treats it as a partner: ${third(profile.aiMethod.replace(/^Brainstorms/, "I brainstorm"))}\n\nIn practice:\n${list([
         `${first} uses AI tools to speed up user research, synthesis and product direction, turning weeks of discovery into days.`,
         `${first} prototypes with AI-powered design and development tools, so ideas are validated early with real user feedback.`,
-        `${first} owns both design and front-end, so an idea moves from prototype to shipped product without losing anything in handoff (90% faster design-to-dev handoff at ${job.company}).`,
+        `${first} owns both design and front-end, so an idea moves from prototype to shipped product without losing anything in handoff.`,
       ])}\n\nThe goal isn't AI for its own sake: it's reaching a validated, well-crafted product faster.`,
     next: ["What's your design process?", "What results have you delivered?", "How can we work together?"],
   },
@@ -121,7 +121,7 @@ const topics: Topic[] = [
     answer: () => {
       const picks = posts.filter((p) => p.category === "Case Study").slice(0, 4);
       return `There are ${posts.length} projects on the site. A few to start with:\n${list(
-        picks.map((p) => `${link(p.title, `/resource/${p.slug}`)} with ${p.label}`),
+        picks.map((p) => `${link(p.title, `/resource/${p.slug}`)} — ${p.label}`),
       )}\n\nSee them all on the ${link("Works page", "/works")}, or ask me about any project by name.`;
     },
     next: ["What's your design process?", "What results have you delivered?", "How can we work together?"],
@@ -188,6 +188,7 @@ const topics: Topic[] = [
 
 const words = (s: string) => ` ${s.toLowerCase().replace(/[^a-z0-9'é ]+/g, " ").replace(/\s+/g, " ")} `;
 const followUp = /^(tell me )?(more|and|and\??|ok|okay|go on|continue|why|how|really|details?|explain)\b/;
+const isFollowUpText = (q: string) => followUp.test(q.trim().toLowerCase());
 
 function score(text: string, t: Topic) {
   let s = 0;
@@ -208,8 +209,11 @@ function pick(text: string) {
 const withNext = (body: string, next: string[]) =>
   `${body}\n\nYou could also ask:\n${next.slice(0, 3).map((x) => `- ${x}`).join("\n")}`;
 
-/** `history` is the earlier user questions, oldest first. */
-export function localAnswer(question: string, history: string[] = []): string {
+/** Words that point at the page being viewed: "this project", "what is it", "the app"… */
+const refersHere = (t: string) => / (this|it|its|it's|here|the app|the project|this project|this app) /.test(t);
+
+/** `history` is the earlier user questions, oldest first. `current` is the project page the visitor is on. */
+export function localAnswer(question: string, history: string[] = [], current?: Post): string {
   // Text selected on the page, with the visitor's own question about it
   const selected = question.match(/^Regarding: "([\s\S]+?)"\n\n([\s\S]*)$/);
   if (selected) {
@@ -226,7 +230,7 @@ export function localAnswer(question: string, history: string[] = []): string {
       const where = section ? `the “${section.q}” part of` : "the introduction of";
       const gist = section ? (section.quote ? `The key idea there: “${section.quote}”` : section.a[0]) : post.intro[0];
       return withNext(
-        `${intro}\n\nThis is from ${where} **${post.title}**, a ${post.category.toLowerCase()} project with ${post.label}.\n\n${gist}\n\nRead the full case study: ${link(post.title, `/resource/${post.slug}`)}.`,
+        `${intro}\n\nThis is from ${where} **${post.title}**, a ${post.category.toLowerCase()} (${post.label}).\n\n${gist}\n\nRead the full case study: ${link(post.title, `/resource/${post.slug}`)}.`,
         ["What's your design process?", "Show me the projects", "How can we work together?"],
       );
     }
@@ -245,7 +249,42 @@ export function localAnswer(question: string, history: string[] = []): string {
   const named = posts.find((p) => text.includes(` ${p.title.toLowerCase().replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ")} `));
   if (named) {
     return withNext(
-      `**${named.title}** is a ${named.category.toLowerCase()} project with ${named.label}. ${named.intro[0]}\n\nRead the full case study: ${link(named.title, `/resource/${named.slug}`)}.`,
+      `**${named.title}** is a ${named.category.toLowerCase()} (${named.label}). ${named.intro[0]}\n\nRead the full case study: ${link(named.title, `/resource/${named.slug}`)}.`,
+      ["Show me more projects", "What's your design process?", "How can we work together?"],
+    );
+  }
+
+  // A project with its own knowledge, named now or earlier in the chat (e.g. "ScrollBook", then "how does it work?")
+  const mentions = (t: string) => posts.find((p) => p.faq?.length && p.aliases?.some((a) => t.includes(` ${a} `) || t.includes(` ${a}'s `)));
+  const faqMatch = (p: Post) => {
+    let best = p.faq![0];
+    let bestScore = 0;
+    for (const f of p.faq!.slice(1)) {
+      const s = f.keys.reduce((n, k) => n + (text.includes(` ${k} `) ? 1 : 0), 0);
+      if (s > bestScore) [best, bestScore] = [f, s];
+    }
+    return { best, bestScore };
+  };
+  const recent = history.length ? mentions(words(history[history.length - 1])) : undefined;
+  // Named now, or named in the last question and this one is clearly about it ("how does it work?")
+  const onPage = current && refersHere(text) && !mentions(text) ? current : undefined;
+  const project =
+    mentions(text) ??
+    (onPage?.faq?.length ? onPage : undefined) ??
+    (recent && (isFollowUpText(question) || faqMatch(recent).bestScore > 0) ? recent : undefined);
+  if (project?.faq) {
+    const { best: match, bestScore } = faqMatch(project);
+    // "Tell me more" right after the project was named: go one step deeper than the overview
+    const best = !bestScore && project === recent && isFollowUpText(question) && project.faq.length > 1 ? project.faq[1] : match;
+    return withNext(
+      `${best.a}\n\nRead the full case study: ${link(project.title, `/resource/${project.slug}`)}.`,
+      best.next ?? ["Show me more projects", "What's your design process?", "How can we work together?"],
+    );
+  }
+
+  if (onPage) {
+    return withNext(
+      `**${onPage.title}** is a ${onPage.category.toLowerCase()} (${onPage.label}). ${onPage.intro.join(" ")}\n\nRead the full case study: ${link(onPage.title, `/resource/${onPage.slug}`)}.`,
       ["Show me more projects", "What's your design process?", "How can we work together?"],
     );
   }

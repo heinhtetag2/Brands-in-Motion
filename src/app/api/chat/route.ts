@@ -18,6 +18,10 @@ const knowledge = [
   ...posts
     .filter((p) => p.ux)
     .map((p) => `- ${p.title}: ${p.intro.join(" ")} ${p.sections.map((s) => `${s.q}: ${s.a.join(" ")}`).join(" ")} Facts: role ${p.ux!.role}; ${p.ux!.timeline}; ${p.ux!.platform}; tools ${p.ux!.tools.join(", ")}`),
+  "Project knowledge (deeper background on a project, beyond the page; use it to answer questions in your own words, and don't add facts that aren't here):",
+  ...posts
+    .filter((p) => p.faq?.length)
+    .map((p) => `- ${p.title} (also called ${p.aliases?.join(", ") ?? p.title}; page /resource/${p.slug}): ${p.faq!.map((f) => f.a).join(" ")}`),
   "Jobs (link as /jobs/<slug>):",
   ...jobs.map((j) => `- ${j.title} at ${j.company} | ${j.location}, ${j.level}, ${j.type}, ${j.mode}, ${j.salary} | ${j.slug}`),
   "Shop (link as /shop/<slug>):",
@@ -38,7 +42,7 @@ Profile: ${profile.summary}
 More about ${site.name}: ${profile.notes.join(" ")}
 Services (answer service questions with this short list, UI/UX design first): ${profile.services.map((x) => `${x.title}: ${x.text}`).join(" | ")}
 Skills: ${Object.entries(profile.skills).map(([g, s]) => `${g}: ${s.join(", ")}`).join(" | ")}
-Experience: ${profile.experience.map((e) => `${e.role}, ${e.company} (${e.period}): ${e.text}${e.projects?.length ? ` Projects: ${e.projects.map((p) => `${p.title} (${p.type})${p.slug ? ` at /resource/${p.slug}` : p.url ? ` at ${p.url}` : ""}`).join("; ")}.${e.projectsNote ? ` ${e.projectsNote}` : ""}` : ""} Outcomes: ${e.outcomes.join("; ")}`).join(" | ")}
+Experience: ${profile.experience.map((e) => `${e.role}, ${e.company} (${e.period}): ${e.text}${e.projects?.length ? ` Projects: ${e.projects.map((p) => `${p.title} (${p.type})${p.slug ? ` at /resource/${p.slug}` : p.url ? ` at ${p.url}` : ""}`).join("; ")}.${e.webProjects?.length ? ` On the web: ${e.webProjects.map((p) => `${p.title} (${p.type}) at ${p.url}`).join("; ")}.` : ""}${e.projectsNote ? ` ${e.projectsNote}` : ""}` : ""} Outcomes: ${e.outcomes.join("; ")}`).join(" | ")}
 Numbers: ${profile.numbers.years}+ years designing, ${profile.numbers.projects}+ projects shipped, ${profile.numbers.clients}+ clients, ${profile.numbers.industries} industries, ${profile.numbers.countries} countries
 Links: LinkedIn ${site.linkedin}, Instagram ${site.instagram}, Medium ${site.medium}, Telegram ${site.telegram}
 Personal details: based in ${profile.location}; speaks ${profile.languages.join(" and ")}; ${profile.availability}. Tools used: ${profile.tools.join(", ")}. How ${site.name} works with AI: ${profile.aiMethod}
@@ -70,7 +74,9 @@ function streamLocal(text: string) {
 }
 
 export async function POST(req: Request) {
-  const { messages }: { messages: UIMessage[] } = await req.json();
+  const { messages, page }: { messages: UIMessage[]; page?: string } = await req.json();
+  // The project page the visitor is on, if any ("this project" means this one)
+  const current = posts.find((p) => page === `/resource/${p.slug}`);
 
   // No AI model connected: answer from the site's own content (lib/answers.ts).
   // Add AI_GATEWAY_API_KEY to .env.local to switch to the full model.
@@ -79,12 +85,14 @@ export async function POST(req: Request) {
       .filter((m) => m.role === "user")
       .map((m) => m.parts.map((p) => (p.type === "text" ? p.text : "")).join(" "));
     const question = asked.pop() ?? "";
-    return streamLocal(localAnswer(question, asked));
+    return streamLocal(localAnswer(question, asked, current));
   }
 
   const result = streamText({
     model: "anthropic/claude-sonnet-5.5",
-    system,
+    system: current
+      ? `${system}\n\nThe visitor is reading the ${current.title} page right now (/resource/${current.slug}). When they say "this project", "this app", "it" or "here", they mean ${current.title}: explain it from the project knowledge above.`
+      : system,
     messages: await convertToModelMessages(messages.slice(-12)),
   });
 

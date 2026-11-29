@@ -17,6 +17,43 @@ const tools: Array<[string, string]> = [
 
 const pill = "pill w-[264px] max-w-full text-muted hover:text-bg";
 
+type ProjectItem = { title: string; type: string; slug?: string; url?: string };
+
+/** A small labelled group of projects as outlined pills: name, type in grey, linking to the case study or the live product */
+function ProjectList({ label, items, className = "" }: { label: string; items: ProjectItem[]; className?: string }) {
+  const pill = "inline-flex items-baseline gap-2 rounded-full border border-fg/30 px-3 py-2 transition-colors duration-300";
+  return (
+    <div className={className}>
+      <p className="text-[0.62em] uppercase tracking-[0.06em] text-fg/65">{label}</p>
+      <ul className="mt-3 flex flex-wrap gap-2 text-[0.6em] leading-[1.3]">
+        {items.map((pr) => {
+          const line = (
+            <>
+              <span>{pr.title}</span>
+              <span className="text-fg/65">{pr.type}</span>
+            </>
+          );
+          return (
+            <li key={pr.title + pr.type}>
+              {pr.slug ? (
+                <Link href={`/resource/${pr.slug}`} className={`${pill} hover:border-fg`}>
+                  {line}
+                </Link>
+              ) : pr.url ? (
+                <a href={pr.url} target="_blank" rel="noopener noreferrer" className={`${pill} hover:border-fg`}>
+                  {line}
+                </a>
+              ) : (
+                <span className={pill}>{line}</span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
 function Row({
   title,
   rule,
@@ -102,7 +139,8 @@ export default function About() {
       </Row>
 
       <Row title="Experience" rule="mt-[144px]" gap="mt-[65px]">
-        <div className="space-y-[2.2em]">
+        {/* Each job is its own block: a thin rule and more space before the next one, so two jobs never read as one */}
+        <div className="[&>*+*]:mt-[2.6em] [&>*+*]:border-t [&>*+*]:border-fg/15 [&>*+*]:pt-[2.6em]">
           {profile.experience.map((e) => (
             <Reveal key={e.role + e.company}>
               <p className="text-[0.62em] uppercase tracking-[0.06em] text-fg/65">
@@ -114,8 +152,9 @@ export default function About() {
               <p className="mt-2 text-[0.72em] leading-[1.35] text-fg/65">
                 {e.text}
               </p>
+              {/* One bullet list, evenly spaced: how the work is done first, then the short results */}
               <ul className="mt-3 space-y-1 text-[0.72em] leading-[1.35]">
-                {e.highlights.map((h) => (
+                {[...e.highlights, ...e.outcomes].map((h) => (
                   <li key={h} className="flex gap-2">
                     <span aria-hidden="true">–</span>
                     <span>{h}</span>
@@ -123,50 +162,16 @@ export default function About() {
                 ))}
               </ul>
               {e.projects && e.projects.length > 0 && (
-                <div className="mt-4">
-                  <p className="text-[0.62em] uppercase tracking-[0.06em] text-fg/65">{e.projectsLabel ?? "Projects"}</p>
-                  <ul className="mt-1 space-y-1 text-[0.72em] leading-[1.35]">
-                    {e.projects.map((pr) => {
-                      const line = (
-                        <>
-                          <span className="w-[6em] shrink-0">
-                            <span className="u-hover group-hover:decoration-current">{pr.title}</span>
-                          </span>
-                          <span className="text-fg/65">{pr.type}</span>
-                        </>
-                      );
-                      return (
-                        <li key={pr.title}>
-                          {pr.slug ? (
-                            <Link href={`/resource/${pr.slug}`} className="group inline-flex items-baseline">
-                              {line}
-                            </Link>
-                          ) : pr.url ? (
-                            <a href={pr.url} target="_blank" rel="noopener noreferrer" className="group inline-flex items-baseline">
-                              {line}
-                            </a>
-                          ) : (
-                            <span className="inline-flex items-baseline">{line}</span>
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
+                <div className="mt-6">
+                  <ProjectList label={e.projectsLabel ?? "Projects"} items={e.projects} />
+                  {e.webProjects && e.webProjects.length > 0 && (
+                    <ProjectList label={e.webProjectsLabel ?? "On the web"} items={e.webProjects} className="mt-6" />
+                  )}
                   {e.projectsNote && (
-                    <p className="mt-2 text-[0.72em] leading-[1.35] text-fg/65">{e.projectsNote}</p>
+                    <p className="mt-5 text-[0.6em] leading-[1.35] text-fg/65">{e.projectsNote}</p>
                   )}
                 </div>
               )}
-              <ul className="mt-4 flex flex-wrap gap-2 text-[0.6em] leading-[1.3]">
-                {e.outcomes.map((o) => (
-                  <li
-                    key={o}
-                    className="rounded-full border border-fg/30 px-3 py-2"
-                  >
-                    {o}
-                  </li>
-                ))}
-              </ul>
             </Reveal>
           ))}
         </div>

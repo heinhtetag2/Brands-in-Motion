@@ -76,7 +76,8 @@ function Panel({ onClose, quote, onClearQuote }: { onClose: () => void; quote: s
     if (!q || busy) return;
     if (error) clearError();
     // With a selected quote attached, the question is about that text
-    sendMessage({ text: quote ? `${QUOTE_PREFIX}${quote}"\n\n${q}` : q });
+    // The current page goes along, so "this project" means the project being viewed
+    sendMessage({ text: quote ? `${QUOTE_PREFIX}${quote}"\n\n${q}` : q }, { body: { page: window.location.pathname } });
     if (quote) onClearQuote();
     setInput("");
   };

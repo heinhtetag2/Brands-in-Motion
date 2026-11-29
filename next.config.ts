@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
       { source: "/partner", destination: "/contact", permanent: true },
       { source: "/directory", destination: "/works", permanent: true },
       { source: "/information", destination: "/about", permanent: true },
+      // The Reset sample case study became the real ScrollBook case study
+      { source: "/resource/reset-building-empathy-through-motion", destination: "/resource/scrollbook-one-story-at-a-time", permanent: true },
     ];
   },
   turbopack: {

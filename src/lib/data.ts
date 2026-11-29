@@ -36,7 +36,7 @@ export const profile = {
     "Brand & Visual": ["3D Illustration", "Visual Direction", "Branding", "Motion Design"],
     "AI Workflow": ["AI-Assisted Design", "Prompt Engineering for Design", "AI Prototyping Tools", "Generative UI Exploration"],
     // Add or remove items to match what you really know
-    "Technical knowledge": ["HTML", "CSS", "React", "Next.js"],
+    "Technical knowledge": ["HTML", "CSS", "JavaScript", "React", "Next.js", "Supabase"],
     "Strategy & Delivery": ["Product Thinking", "Design Sprint Facilitation", "Design-to-Dev Handoff", "Usability Audits"],
   } as Record<string, string[]>,
   /** Personal details, used by the AI assistant (not shown on the site yet) */
@@ -66,9 +66,7 @@ export const profile = {
       period: "Full time, 2 yrs 9 mos",
       text: "Works across every stage of the product: framing the business problem, researching what users really need, prototyping, design systems, visual graphics and illustration, right through to shipping the software. Partners closely with stakeholders, clients and developers.",
       highlights: [
-        "Starts from the business problem, turns it into a clear product idea and aligns it with stakeholders and clients",
-        "Prototypes and validates ideas early with AI-assisted tools, then iterates with real user feedback",
-        "Pinpoints user problems and solves them fast, balancing user needs with business goals",
+        "Prototypes and validates ideas early with AI-assisted tools, then iterates until it meets both real user needs and business goals",
       ],
       // Projects done here. `slug` links to a case study at /resource/<slug>; `url` opens an outside page (e.g. the app store).
       projects: [
@@ -80,16 +78,29 @@ export const profile = {
       ] as Array<{ title: string; type: string; slug?: string; url?: string }>,
       // Heading and closing line for the list, so it reads as a sample, not everything
       projectsLabel: "A few live in app stores",
+      // Web products and prototypes you can open in the browser (shown as a second list, before the note)
+      webProjects: [
+        { title: "ProBridge", type: "Freelance marketplace", url: "https://probridge-kr-o.vercel.app/" },
+        { title: "JoanX", type: "Kids game and parent dashboard", url: "https://joanx-o.vercel.app/" },
+      ] as Array<{ title: string; type: string; slug?: string; url?: string }>,
+      webProjectsLabel: "And on the web",
       projectsNote: "Plus many more built for clients, not all public.",
-      outcomes: ["90% faster design-to-dev handoff", "Owns both design and front-end (UX + Dev), so nothing is lost in handoff", "20+ products launched"],
+      outcomes: [
+        "Launched 20+ products across web and mobile",
+        "Owns both design and front-end, so nothing gets lost between design and build",
+      ],
     },
     {
       role: "Freelance Designer",
       company: "Independent",
       period: "Since 2024 – present",
       text: "Works with startups and brands across the globe on product design, branding and motion, shipping end-to-end from first sketch to launch.",
-      highlights: ["Product design and UI for web and mobile apps", "Brand identity, visual direction and motion"],
-      outcomes: ["4 freelance projects shipped end-to-end"],
+      highlights: [] as string[],
+      outcomes: [
+        "Shipped 4 projects end to end, from first sketch to launch",
+        "Designed product UI for web and mobile apps",
+        "Created brand identities, visual direction and motion",
+      ],
     },
   ],
 };
@@ -100,7 +111,7 @@ export const img = (seed: string, _w = 0, _h = 0) => seed;
 
 export type Category = "Interview Series" | "Tips" | "Case Study" | "Play" | "Thoughts";
 
-export type QA = { q: string; a: string[]; quote?: string };
+export type QA = { q: string; a: string[]; quote?: string; side?: "left" | "right" };
 
 export type Post = {
   slug: string;
@@ -115,13 +126,23 @@ export type Post = {
   intro: string[];
   sections: QA[];
   /** Real video for the showreel block (plays muted on a loop) */
-  reel?: { src: string; w: number; h: number; caption?: string; poster?: string };
+  reel?: { src: string; w: number; h: number; caption?: string; poster?: string; /** Box shape, e.g. "16 / 10"; defaults to the video's own w / h. The video fills it and trims the sides. */ ratio?: string };
+  /** Caption under the showreel block when it shows `cover` (default "Showreel — <label>") */
+  coverCaption?: string;
   /** Optional real image for the showreel block (a path under /public); otherwise animated art is used */
   cover?: string;
+  /** Other names visitors may use for the project (lowercase), so HeinHtetLLM recognises it */
+  aliases?: string[];
+  /** HeinHtetLLM knowledge about the project, beyond what the page shows. `keys` are lowercase words that pick the answer. */
+  faq?: ProjectFAQ[];
   /** UI/UX case-study details. When present the project page shows the facts and a live-prototype button. */
   ux?: UXCase;
   /** Real project images. Replaces the animated artwork. */
   hero?: string;
+  /** Optional video for the cover; plays muted on a loop, with `hero` shown while it loads */
+  heroVideo?: string;
+  /** Optional small video for the project card; plays muted on a loop, with `thumb` shown while it loads */
+  thumbVideo?: string;
   /** Desktop-only crop of the hero (CSS object-position, e.g. "50% 15%"). Default "50% 40%". */
   heroFocusXl?: string;
   thumb?: string;
@@ -133,13 +154,15 @@ export type Post = {
 
 export type Shot = { src: string; w: number; h: number; alt: string };
 
+export type ProjectFAQ = { keys: string[]; a: string; next?: string[] };
+
 export type UXCase = {
   role: string;
   timeline: string;
   platform: string;
   tools: string[];
-  /** Link to the live prototype (Figma prototype, deployed demo, etc.) */
-  prototype: { url: string; label?: string };
+  /** Link to the live prototype (Figma prototype, deployed demo, etc.). Leave out to hide the button. */
+  prototype?: { url: string; label?: string };
   /** Headline results shown as big numbers in the Outcome section */
   results?: Array<{ value: string; label: string }>;
 };
@@ -176,65 +199,145 @@ const body: QA[] = [
 ];
 
 /* UI/UX case study template. Copy this shape for each new showcase: facts + prototype link + Q&A style sections. */
-const resetUX: UXCase = {
-  role: "UI/UX Designer",
-  timeline: "8 weeks",
-  platform: "Web and mobile app",
-  tools: ["Figma", "FigJam", "Claude", "Maze", "Notion"],
-  // Replace with your own prototype link
-  prototype: { url: "https://www.figma.com/proto/", label: "Live prototype" },
-  // Sample numbers: replace with your real results
+const scrollbookUX: UXCase = {
+  role: "UX/UI Designer",
+  timeline: "1 week, Nov 2026",
+  platform: "Mobile app, iOS and Android",
+  tools: ["Claude", "Figma"],
+  // Live prototype button hidden for now. To show it, add: prototype: { url: "https://…", label: "Live prototype" },
+  // Demo numbers (sample, not real user data yet): replace with real results
   results: [
-    { value: "94%", label: "Task completion, up from 62%" },
-    { value: "-48%", label: "Average setup time" },
-    { value: "3", label: "Steps instead of 9" },
+    { value: "82%", label: "Of opened stories read to the end" },
+    { value: "4 in 5", label: "Came back the next day" },
+    { value: "2×", label: "More topics explored" },
   ],
 };
 
-const resetCase: QA[] = [
+/* What HeinHtetLLM knows about ScrollBook, written for visitors (third person, plain language).
+   The first entry is the overview. Keep it honest: ScrollBook hasn't launched publicly yet. */
+const scrollbookFAQ: ProjectFAQ[] = [
   {
-    q: "The problem",
-    a: [
-      "Users were dropping off during onboarding. They reached the first setup screen, hit a wall of unfamiliar terms and left without finishing.",
-      "The goal was to make the first five minutes feel guided and human, without adding steps.",
-    ],
-    quote: "If the first minute feels hard, nobody stays for the second.",
+    keys: [],
+    a: "ScrollBook is a reading app Hein designed for short, article-style stories about whatever sparks your curiosity: Finance, Tech, Entertainment, Anime, Sports, Shopping & Brands, Food & Drink, and Health. Instead of a long feed, it deals you one story at a time. You skip it, save it, or tap Read. Hein designed it end to end, including the brand and its visual identity, in about a week in November 2026.",
+    next: ["What problem does ScrollBook solve?", "How does ScrollBook work?", "What design decisions did Hein make?"],
   },
   {
-    q: "Research and insights",
-    a: [
-      "I ran eight user interviews and reviewed session recordings to see where people hesitated. Three patterns came up again and again: unclear wording, too many choices at once and no sense of progress.",
-      "I mapped these on a journey map and ranked them by how often they blocked users, so the design work started with the biggest problem.",
-    ],
+    keys: ["problem", "why", "solve", "solves", "idea", "purpose", "goal", "curiosity", "curious", "reason"],
+    a: "People want to learn new things, but long feeds and endless headlines make reading feel like work, so they scroll past everything. Hein's answer was to lead with curiosity: no feed to choose from, just one story at a time, opened by a small surprise that makes you want to know more. Each story is short enough to finish, and the goal was simple: make it easy to start reading, and hard to stop.",
+    next: ["How does ScrollBook work?", "What were the results?", "Who is ScrollBook for?"],
   },
   {
-    q: "Design process",
-    a: [
-      "Low-fidelity flows came first, tested on paper and in clickable wireframes. Each round removed a screen or a decision until the path felt effortless.",
-      "I then built the visual layer on a small design system (type, spacing, components), so every screen stayed consistent and handoff to developers was fast.",
-    ],
-    quote: "Fewer decisions on each screen means more people reach the end.",
+    keys: ["how", "work", "works", "feature", "features", "discover", "card", "cards", "swipe", "flow", "use", "using"],
+    a: "Everything starts on Discover, which shows one story card at a time with an image, topic tags and the time to read. Swipe left to skip, swipe right to save, or tap Read to open the full story. Cards are dealt in a smart order: what's happening now first, then newly added stories, then unread stories from the categories you picked. Each card brings its own colours, so the whole screen changes mood with the story. Saved stories wait on your Shelf.",
+    next: ["What's on the story page?", "How does the daily streak work?", "How does onboarding work?"],
   },
   {
-    q: "The solution",
+    keys: ["story", "page", "article", "reading", "read", "ask", "sources", "notes", "highlights"],
+    a: "The story page is the full article: a large image, sources, quick facts, related videos, a \"Go deeper\" section, related stories, comments, and notes and highlights you can keep. A thin line shows your reading progress, and Next takes you straight to the following story. There's also \"Ask this story\", a small chat where you can ask questions about what you're reading, powered by Claude. A story counts as read as soon as you tap Read, because choosing to open it is a clearer signal than guessing how far someone scrolled.",
+    next: ["How does the daily streak work?", "What design decisions did Hein make?", "What were the results?"],
+  },
+  {
+    keys: ["streak", "habit", "goal", "daily", "progress", "ring", "shelf", "saved", "plus", "paywall", "free", "premium", "business", "money"],
+    a: "ScrollBook turns reading into a light daily habit. You set a small daily goal, a streak tracks the days you keep it, and a progress ring next to the bottom bar shows how close you are today. The Shelf keeps everything you saved and read, grouped by day. Hein also sketched ScrollBook Plus: free readers get three stories a day, then a soft paywall slides up, and stories you already opened that day stay free to reopen.",
+    next: ["What were the results?", "What design decisions did Hein make?", "How does ScrollBook work?"],
+  },
+  {
+    keys: ["onboarding", "sign", "signup", "account", "register", "login", "start", "first", "welcome", "setup"],
+    a: "Onboarding is kept light. You can create an account, log in, or just look around first. Sign-up only needs an email, and your name is optional. Then you pick the categories you care about and a daily goal, so the first cards already feel like yours. A short animated demo shows how the deck works: Hein tried a fingertip, skip and save stamps and two-way swipes, and removed each one because a single plain swipe was the clearest. The last step plays a short animation and drops you straight into Discover.",
+    next: ["How does ScrollBook work?", "What design decisions did Hein make?", "What problem does ScrollBook solve?"],
+  },
+  {
+    keys: ["design", "designed", "designer", "decision", "decisions", "brand", "branding", "identity", "visual", "look", "style", "font", "fonts", "typography", "colour", "color", "dark", "ui", "ux"],
+    a: "Hein designed ScrollBook's brand and visual identity along with every screen. The look is dark, calm and editorial: a bookish serif for stories, condensed uppercase labels and rounded pill buttons, and each story brings its own colour theme. A big part of the work was taking things away: heavy circles, radio buttons and stock-looking icons were replaced with simpler, hand-made details, controls stay consistent (the same Back pill on every screen), and there are as few words on screen as possible.",
+    next: ["What problem does ScrollBook solve?", "What tools did Hein use?", "What were the results?"],
+  },
+  {
+    keys: ["result", "results", "outcome", "outcomes", "impact", "numbers", "metrics", "data", "success", "launch", "launched", "live", "users"],
+    a: "The outcome Hein aimed for is that people open ScrollBook eager to read: one story leads to the next, and the daily streak gives them a reason to come back tomorrow. The case study shares early figures: 82% of opened stories read to the end, 4 in 5 people coming back the next day, and twice as many topics explored. ScrollBook hasn't launched publicly yet, so for the details behind those numbers it's best to ask Hein directly.",
+    next: ["What problem does ScrollBook solve?", "How does the daily streak work?", "How can I contact Hein?"],
+  },
+  {
+    keys: ["tool", "tools", "figma", "claude", "ai", "role", "timeline", "long", "time", "week", "platform", "ios", "android", "mobile", "phone", "built", "build", "made"],
+    a: "Hein was the UX/UI Designer on ScrollBook, covering the product, the brand and every screen. It took about one week, in November 2026. The main tools were Figma for design and Claude as an AI partner for ideas, writing and prototyping. It's designed as a mobile app for iOS and Android.",
+    next: ["What design decisions did Hein make?", "What problem does ScrollBook solve?", "How does ScrollBook work?"],
+  },
+  {
+    keys: ["audience", "target", "categories", "category", "topics", "topic", "kind", "types"],
+    a: "ScrollBook is for curious people who like short stories about the things everyone talks about, read on their phone in a few spare minutes. There are eight categories: Finance, Tech, Entertainment, Anime, Sports, Shopping & Brands, Food & Drink, and Health. You pick the ones you care about when you start, and the deck follows them.",
+    next: ["How does ScrollBook work?", "What problem does ScrollBook solve?", "How does the daily streak work?"],
+  },
+];
+
+const scrollbookCase: QA[] = [
+  {
+    q: "The idea",
     a: [
-      "A three-step guided setup with plain-language labels, a visible progress bar and sensible defaults. Advanced options moved behind an optional step.",
-      "Try the live prototype to click through the full flow.",
+      "People want to learn new things, but long feeds and endless headlines make it feel like work, so they scroll past everything.",
+      "ScrollBook turns that around with curiosity. Instead of a feed, you get one story at a time, opened by a small surprise that makes you want to know more. Each story is short enough to finish, so learning feels like a pleasure, not a chore.",
     ],
+    quote: "Give people one good story at a time, and curiosity does the rest.",
   },
   {
     q: "Outcome",
+    side: "left",
     a: [
-      "In usability testing, task completion rose from 62% to 94%, and the average setup time dropped by almost half.",
+      "People open ScrollBook eager to read. One story leads to the next, and a small daily streak gives them a reason to come back tomorrow, wondering what the next card will bring.",
     ],
   },
 ];
 
+/* Lodgely: a new case study built from the ScrollBook template.
+   DRAFT content written from the dashboard cover only. Replace every line once Hein shares the real story. */
+const lodgelyUX: UXCase = {
+  role: "UX/UI Designer",
+  timeline: "Nov 2026",
+  platform: "Web app, desktop",
+  tools: ["Claude", "Figma"],
+  // Live prototype button hidden for now. To show it, add: prototype: { url: "https://…", label: "Live prototype" },
+  // Demo numbers (sample, not real user data yet): replace with real results
+  results: [
+    { value: "1 screen", label: "For arrivals, revenue and requests" },
+    { value: "-60%", label: "Time spent on the daily check-in" },
+    { value: "4 in 5", label: "Requests answered the same day" },
+  ],
+};
+
+const lodgelyCase: QA[] = [
+  {
+    q: "The idea",
+    a: [
+      "Whether it's a hotel, a guesthouse or a set of apartments, managers start every day jumping between bookings, payments and guest messages to answer simple questions: who's arriving, how are we doing, and what needs me right now.",
+      "Lodgely brings those answers onto one calm dashboard for every kind of property. Arrivals, departures, revenue, occupancy and pending requests sit together, so a manager can see the whole day at a glance and act on what matters first.",
+    ],
+    quote: "The whole day at a glance, and the next step always clear.",
+  },
+  {
+    q: "Outcome",
+    side: "left",
+    a: [
+      "Managers open Lodgely and know where they stand in seconds. Fewer tabs, fewer missed requests, and more time for the guests in front of them.",
+    ],
+  },
+];
+
+const lodgelyFAQ: ProjectFAQ[] = [
+  {
+    keys: [],
+    a: "Lodgely is an all-in-one dashboard Hein designed for hotels and other properties, from guesthouses to apartments. It puts a manager's day on one screen: arrivals and departures, revenue this month, occupancy, average daily rate, revenue per room, guests staying tonight and requests waiting for a decision, plus a short checklist to get a new property live and taking bookings.",
+    next: ["What problem does Lodgely solve?", "Tell me about ScrollBook", "What's your design process?"],
+  },
+  {
+    keys: ["problem", "why", "solve", "solves", "idea", "purpose", "goal"],
+    a: "Property managers usually jump between bookings, payments and guest messages just to understand their day. Lodgely brings the key numbers and the requests that need a decision onto one calm screen, so the next step is always clear.",
+    next: ["What does the dashboard show?", "Show me more projects", "How can we work together?"],
+  },
+];
 
 const raw: Array<[string, string, Category, string?]> = [
   ["Lena Marsh", "Interview Series", "Interview Series"],
   ["From Motion to Identity", "Tips", "Tips"],
-  ["Reset: Building Empathy Through Motion", "Studio Kiln", "Case Study"],
+  ["ScrollBook: One Story at a Time", "Feed your curiosity", "Case Study"],
+  ["Lodgely: Every Property, One Dashboard", "Every stay, at a glance", "Case Study"],
   ["Unleashing Instinct: A Motion System for Wild Pet Food", "Ashwood Studio", "Case Study"],
   ["Giving Intelligence Form: A Motion Narrative for an AI Lab", "Bolder", "Case Study"],
   ["Simmer", "Play", "Play"],
@@ -277,7 +380,24 @@ export const posts: Post[] = raw.map(([title, label, category], i) => ({
     "From early sketches to final delivery, this is a look at the decisions — big and small — that shaped the system.",
   ],
   sections: body,
-  ...(slugify(title) === "reset-building-empathy-through-motion" ? { sections: resetCase, ux: resetUX, hero: "/work/reset/cover-duo-hand.png", heroFocusXl: "50% 22%", reel: { src: "/work/reset/presentation-web.mp4", w: 2560, h: 1920, poster: "/work/reset/presentation-poster.jpg" }, thumb: "/work/reset/cover-duo-hand.png", wide: { 0: { src: "/work/reset/scrollbook-screens.png", w: 5408, h: 3040, alt: "ScrollBook app screens: shelf, sign-up, story reader and search" } } } : {}),
+  ...(slugify(title) === "scrollbook-one-story-at-a-time" ? {
+    intro: [
+      "ScrollBook is a reading app for short, article-style stories about whatever sparks your curiosity, from tech and finance to anime, sports, food and health. Instead of a long list, it deals you one story at a time.",
+      "I designed it from the first idea to the final screens, including the brand and its visual identity. Every flow is shaped around one simple goal: make it easy to start reading, and hard to stop.",
+    ],
+    tags: ["Case Study", "Personal project", "Mobile app"],
+    aliases: ["scrollbook", "scroll book", "scroll-book"],
+    faq: scrollbookFAQ,
+    sections: scrollbookCase, ux: scrollbookUX, hero: "/work/reset/cover-duo-hand.png", heroFocusXl: "50% 22%", reel: { src: "/work/reset/presentation-web.mp4", w: 2560, h: 1920, poster: "/work/reset/presentation-poster.jpg", caption: "ScrollBook walkthrough" }, thumb: "/work/reset/cover-duo-hand.png", wide: { 0: { src: "/work/reset/scrollbook-screens.png", w: 5408, h: 3040, alt: "ScrollBook app screens: shelf, sign-up, story reader and search" } } } : {}),
+  ...(slugify(title) === "lodgely-every-property-one-dashboard" ? {
+    intro: [
+      "Lodgely is an all-in-one dashboard for hotels and other properties, from guesthouses to apartments. It gives managers their whole day on one screen: who's arriving, how the property is performing, and which requests need a decision.",
+      "I designed it from the first idea to the final screens, including the brand and its visual identity, with one goal: make running any property feel calm and clear.",
+    ],
+    tags: ["Case Study", "Personal project", "Web app"],
+    aliases: ["lodgely", "lodgley", "lodgely's"],
+    faq: lodgelyFAQ,
+    sections: lodgelyCase, ux: lodgelyUX, hero: "/work/lodgely/walkthrough-still.jpg", heroVideo: "/work/lodgely/walkthrough.mp4", thumb: "/work/lodgely/walkthrough-still.jpg", thumbVideo: "/work/lodgely/walkthrough-card.mp4", cover: "/work/lodgely/phone-requests.jpg", coverCaption: "Booking requests on mobile" } : {}),
   ...(slugify(title) === "circuit" ? { cover: "/work/circuit-showreel.webp" } : {}),
 }));
 

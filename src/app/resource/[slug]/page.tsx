@@ -65,7 +65,7 @@ async function Article({
     <article>
       <SectionNav
         items={[
-          ...post.sections.map((s, k) => ({ id: `s-${k}`, label: `${String(k + 1).padStart(2, "0")}  ${s.q}` })),
+          ...post.sections.map((s, k) => ({ id: `s-${k}`, label: s.q })),
         ]}
       />
       <ProjectHero
@@ -74,6 +74,7 @@ async function Article({
         client={post.label}
         title={post.title}
         image={post.hero}
+        video={post.heroVideo}
         focusXl={post.heroFocusXl}
       />
 
@@ -111,6 +112,7 @@ async function Article({
               </Reveal>
             ))}
           </dl>
+          {post.ux.prototype && (
           <Reveal delay={0.1} className="mt-10">
             <a
               href={post.ux.prototype.url}
@@ -122,6 +124,7 @@ async function Article({
               <span aria-hidden="true">↗</span>
             </a>
           </Reveal>
+          )}
         </div>
       )}
 
@@ -131,23 +134,23 @@ async function Article({
       <div className="mt-[150px]">
         <VideoBlock
           src={`${post.image}-reel`}
-          caption={post.reel?.caption ?? `Showreel — ${post.label}`}
+          caption={post.reel?.caption ?? post.coverCaption ?? `Showreel — ${post.label}`}
           cover={post.reel?.poster ?? post.cover}
           video={post.reel?.src}
-          ratio={post.reel ? `${post.reel.w} / ${post.reel.h}` : undefined}
+          ratio={post.reel ? (post.reel.ratio ?? `${post.reel.w} / ${post.reel.h}`) : undefined}
           word={post.label.split(" ")[0]}
         />
       </div>
       )}
 
       {post.sections.map((s, k) => {
-        const left = k % 2 === 0;
+        // Sections alternate sides; a section can pin itself with `side`
+        const left = s.side ? s.side === "left" : k % 2 === 0;
         return (
           <section key={k} id={`s-${k}`} className="mt-[150px] scroll-mt-24">
             <div className={`t-lg ${left ? LEFT : RIGHT}`}>
               <Reveal>
                 <p>
-                  <span className="mr-2">{String(k + 1).padStart(2, "0")}</span>
                   {s.q}
                 </p>
               </Reveal>
@@ -203,7 +206,7 @@ async function Article({
       {/* Related projects: same category first, then the next ones in the list */}
       <section className="mt-[150px] max-md:mt-24">
         <hr className="border-[#808080]" />
-        <Reveal className="flex items-baseline justify-between pb-[60px] pt-6">
+        <Reveal className="flex items-baseline justify-between pb-[60px] pt-[60px] max-md:pt-10">
           <h2 className="t-h2">Explore related projects</h2>
           <Link href="/works" className="u-hover">
             All projects →

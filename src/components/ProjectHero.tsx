@@ -15,6 +15,7 @@ export function ProjectHero({
   client,
   title,
   image,
+  video,
   focusXl,
 }: {
   seed: string;
@@ -22,6 +23,8 @@ export function ProjectHero({
   client: string;
   title: string;
   image?: string;
+  /** Optional cover video (muted, looping); `image` shows while it loads */
+  video?: string;
   /** Optional crop position for desktop (xl+) only, as CSS object-position, e.g. "50% 15%" */
   focusXl?: string;
 }) {
@@ -58,7 +61,20 @@ export function ProjectHero({
         animate={{ scale: 1, clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)" }}
         transition={{ duration: 1.6, ease: easeExpo, clipPath: { duration: 0.8, ease: easeExpo } }}
       >
-        {image ? (
+        {video ? (
+          <video
+            src={video}
+            poster={image}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-label={title}
+            className="size-full object-cover object-[50%_40%] xl:[object-position:var(--focus-xl,50%_40%)]"
+            style={focusXl ? ({ "--focus-xl": focusXl } as React.CSSProperties) : undefined}
+          />
+        ) : image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={image}
