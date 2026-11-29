@@ -270,7 +270,7 @@ export const posts: Post[] = raw.map(([title, label, category], i) => ({
     "From early sketches to final delivery, this is a look at the decisions — big and small — that shaped the system.",
   ],
   sections: body,
-  ...(slugify(title) === "reset-building-empathy-through-motion" ? { sections: resetCase, ux: resetUX, hero: "/work/reset/hero-original.png", thumb: "/work/reset/hero-original.png", wide: { 0: { src: "/work/reset/foldable-duo.png", w: 1461, h: 1077, alt: "A foldable phone on a dark studio gradient" } } } : {}),
+  ...(slugify(title) === "reset-building-empathy-through-motion" ? { sections: resetCase, ux: resetUX, hero: "/work/reset/hero-original.png", thumb: "/work/reset/hero-original.png", wide: { 0: { src: "/work/reset/scrollbook-screens.png", w: 5408, h: 3040, alt: "ScrollBook app screens: shelf, sign-up, story reader and search" } } } : {}),
   ...(slugify(title) === "circuit" ? { cover: "/work/circuit-showreel.webp" } : {}),
 }));
 
