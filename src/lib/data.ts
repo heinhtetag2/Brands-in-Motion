@@ -277,7 +277,7 @@ export const posts: Post[] = raw.map(([title, label, category], i) => ({
     "From early sketches to final delivery, this is a look at the decisions — big and small — that shaped the system.",
   ],
   sections: body,
-  ...(slugify(title) === "reset-building-empathy-through-motion" ? { sections: resetCase, ux: resetUX, hero: "/work/reset/cover-duo-hand.png", heroFocusXl: "50% 22%", reel: { src: "/work/reset/presentation.mp4", w: 2560, h: 1920, poster: "/work/reset/presentation-poster.jpg" }, thumb: "/work/reset/cover-duo-hand.png", wide: { 0: { src: "/work/reset/scrollbook-screens.png", w: 5408, h: 3040, alt: "ScrollBook app screens: shelf, sign-up, story reader and search" } } } : {}),
+  ...(slugify(title) === "reset-building-empathy-through-motion" ? { sections: resetCase, ux: resetUX, hero: "/work/reset/cover-duo-hand.png", heroFocusXl: "50% 22%", reel: { src: "/work/reset/presentation-web.mp4", w: 2560, h: 1920, poster: "/work/reset/presentation-poster.jpg" }, thumb: "/work/reset/cover-duo-hand.png", wide: { 0: { src: "/work/reset/scrollbook-screens.png", w: 5408, h: 3040, alt: "ScrollBook app screens: shelf, sign-up, story reader and search" } } } : {}),
   ...(slugify(title) === "circuit" ? { cover: "/work/circuit-showreel.webp" } : {}),
 }));
 
