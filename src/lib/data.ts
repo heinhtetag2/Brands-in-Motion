@@ -397,7 +397,7 @@ export const posts: Post[] = raw.map(([title, label, category], i) => ({
     tags: ["Case Study", "Personal project", "Web app"],
     aliases: ["lodgely", "lodgley", "lodgely's"],
     faq: lodgelyFAQ,
-    sections: lodgelyCase, ux: lodgelyUX, hero: "/work/lodgely/walkthrough-still.jpg", heroVideo: "/work/lodgely/walkthrough.mp4", thumb: "/work/lodgely/walkthrough-still.jpg", thumbVideo: "/work/lodgely/walkthrough-card.mp4", cover: "/work/lodgely/phone-requests.jpg", coverCaption: "Booking requests on mobile" } : {}),
+    sections: lodgelyCase, ux: lodgelyUX, hero: "/work/lodgely/walkthrough-v2-still.jpg", heroVideo: "/work/lodgely/walkthrough-v2.mp4", thumb: "/work/lodgely/walkthrough-v2-still.jpg", thumbVideo: "/work/lodgely/walkthrough-v2-card.mp4", cover: "/work/lodgely/phone-requests.jpg", coverCaption: "Booking requests on mobile" } : {}),
   ...(slugify(title) === "circuit" ? { cover: "/work/circuit-showreel.webp" } : {}),
 }));
 

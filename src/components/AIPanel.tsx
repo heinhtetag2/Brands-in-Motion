@@ -222,7 +222,7 @@ function Panel({ onClose, quote, onClearQuote }: { onClose: () => void; quote: s
                 ))}
               </div>
             )}
-            {error && <p className="rounded-[12px] bg-surface px-3.5 py-2.5 text-[14px] text-fg/70">{errorText(error)}</p>}
+            {error && <p className="rounded-[12px] bg-surface px-3.5 py-2.5 text-[15px] text-fg/70">{errorText(error)}</p>}
           </div>
         )}
       </div>
@@ -238,8 +238,8 @@ function Panel({ onClose, quote, onClearQuote }: { onClose: () => void; quote: s
             transition={{ duration: 0.4, ease: easeExpo }}
           >
             <div className="mb-2 flex items-start gap-3 bg-surface px-4 py-3 text-fg/70">
-              <span aria-hidden="true" className="font-serif text-[26.5px] leading-[0.8]">“</span>
-              <p className="line-clamp-3 min-w-0 flex-1 text-[14px] leading-[1.4]">{quote}</p>
+              <span aria-hidden="true" className="font-serif text-[28px] leading-[0.8]">“</span>
+              <p className="line-clamp-3 min-w-0 flex-1 text-[15px] leading-[1.4]">{quote}</p>
               <button onClick={onClearQuote} className="shrink-0 text-fg/50 hover:text-fg" aria-label="Remove quote">
                 ✕
               </button>
@@ -300,7 +300,7 @@ function AssistantMessage({ text, onAsk, done }: { text: string; onAsk: (q: stri
             >
               <button
                 onClick={() => onAsk(q)}
-                className="group flex items-start gap-2 text-left text-[14px] text-fg/60 transition-colors hover:text-fg"
+                className="group flex items-start gap-2 text-left text-[15px] text-fg/60 transition-colors hover:text-fg"
               >
                 <span aria-hidden="true" className="transition-transform duration-500 ease-expo group-hover:translate-x-1">
                   ↳
@@ -324,8 +324,8 @@ function UserBubble({ text }: { text: string }) {
   return (
     <div className="flex max-w-[90%] flex-col items-end gap-2">
       <div className="flex gap-3 bg-surface px-4 py-3 text-fg/60">
-        <span aria-hidden="true" className="font-serif text-[26.5px] leading-[0.8]">“</span>
-        <p className="line-clamp-4 text-[14px] leading-[1.4]">{m[1]}</p>
+        <span aria-hidden="true" className="font-serif text-[28px] leading-[0.8]">“</span>
+        <p className="line-clamp-4 text-[15px] leading-[1.4]">{m[1]}</p>
       </div>
       <p className="rounded-[16px] bg-surface px-3.5 py-2">{m[2]}</p>
     </div>

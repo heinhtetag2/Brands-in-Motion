@@ -212,7 +212,7 @@ export function Header() {
         {tip && !ai.open && (
           <motion.div
             role="status"
-            className="absolute right-[-6px] top-[calc(100%+14px)] z-[60] w-[250px] origin-top-right rounded-[16px] bg-fg px-4 py-3.5 text-[13px] leading-[1.35] text-bg max-md:w-[230px]"
+            className="absolute right-[-6px] top-[calc(100%+14px)] z-[60] w-[250px] origin-top-right rounded-[16px] bg-fg px-4 py-3.5 text-[14px] leading-[1.35] text-bg max-md:w-[230px]"
             initial={{ opacity: 0, y: -8, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.96 }}
@@ -431,7 +431,7 @@ export function Header() {
             <AnimatePresence mode="wait" initial={false}>
               <motion.ul
                 key={findOpen ? "find" : "main"}
-                className="space-y-[0.28em] text-[clamp(1.88rem,8.08vw,2.82rem)] leading-[1.15] tracking-[-0.01em]"
+                className="space-y-[0.28em] text-[clamp(2rem,8.6vw,3rem)] leading-[1.15] tracking-[-0.01em]"
                 initial={{ opacity: 0, x: findOpen ? 24 : -24 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: findOpen ? -24 : 24 }}

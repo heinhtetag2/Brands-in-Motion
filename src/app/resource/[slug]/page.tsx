@@ -166,7 +166,7 @@ async function Article({
                 <dl className="mt-10 grid grid-cols-3 gap-x-6">
                   {post.ux.results.map((r, i) => (
                     <Reveal key={r.label} delay={i * 0.08}>
-                      <dd className="text-[clamp(1.5rem,2.44vw,2.82rem)] leading-none tracking-[-0.02em]">{r.value}</dd>
+                      <dd className="text-[clamp(1.6rem,2.6vw,3rem)] leading-none tracking-[-0.02em]">{r.value}</dd>
                       <dt className="mt-2 text-[0.72em] leading-[1.25] text-fg/60">{r.label}</dt>
                     </Reveal>
                   ))}

@@ -41,7 +41,7 @@ export function Footer() {
       {/* Copyright on the left, contact links spread across the right */}
       <div className="mt-[81px] flex flex-wrap items-baseline justify-between gap-x-10 gap-y-4 max-md:flex-col max-md:items-start">
         {/* Copyright as an outlined pill, like the other pills on the site */}
-        <p className="rounded-full border border-fg/30 px-4 py-[5px] text-[12.5px] uppercase leading-[1.2] tracking-[0.02em]">
+        <p className="rounded-full border border-fg/30 px-4 py-[5px] text-[13.5px] uppercase leading-[1.2] tracking-[0.02em]">
           © 2026 {site.name} · All rights reserved
         </p>
         <ul className="flex flex-wrap gap-x-[5vw] gap-y-2 text-fg/60 max-md:gap-x-8">

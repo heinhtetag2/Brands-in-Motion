@@ -58,7 +58,7 @@ export function SelectionAsk() {
             window.getSelection()?.removeAllRanges();
             setPos(null);
           }}
-          className="fixed z-[57] flex items-center gap-2 rounded-full bg-fg px-4 py-[9px] text-[13px] leading-none text-bg shadow-[0_6px_20px_rgba(0,0,0,0.18)]"
+          className="fixed z-[57] flex items-center gap-2 rounded-full bg-fg px-4 py-[9px] text-[14px] leading-none text-bg shadow-[0_6px_20px_rgba(0,0,0,0.18)]"
           style={{ left: pos.x, top: pos.y, translateX: "-50%", translateY: pos.below ? "0%" : "-100%" }}
           initial={{ opacity: 0, scale: 0.9, y: pos.below ? -4 : 4 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}

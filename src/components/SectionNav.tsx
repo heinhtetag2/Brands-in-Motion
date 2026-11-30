@@ -88,7 +88,7 @@ export function SectionNav({ items }: { items: SectionItem[] }) {
                   <AnimatePresence>
                     {hover === i && (
                       <motion.span
-                        className="pointer-events-none absolute left-14 top-1/2 max-w-[280px] -translate-y-1/2 truncate whitespace-nowrap rounded-full bg-fg px-3 py-[7px] text-[12px] leading-none text-bg"
+                        className="pointer-events-none absolute left-14 top-1/2 max-w-[280px] -translate-y-1/2 truncate whitespace-nowrap rounded-full bg-fg px-3 py-[7px] text-[13px] leading-none text-bg"
                         initial={{ opacity: 0, x: -6 }}
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0 }}
