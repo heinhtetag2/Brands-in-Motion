@@ -59,7 +59,7 @@ export function ContactPageForm() {
               setSending(false);
             }
           }}
-          className="grid max-w-[820px] gap-x-8 gap-y-7 pt-2 md:grid-cols-2"
+          className="grid gap-x-8 gap-y-8 pt-2 md:w-[58%] md:pr-[4%] md:grid-cols-2"
         >
           {fields.map((f, i) => (
             <Reveal key={f.name} delay={i * 0.05}>
@@ -72,7 +72,7 @@ export function ContactPageForm() {
                   required={f.required}
                   name={f.name}
                   type={f.type}
-                  className="mt-2 w-full border-b border-fg/30 bg-transparent py-3 text-xl outline-none transition-colors focus:border-fg"
+                  className="mt-2 w-full border-b border-fg/30 bg-transparent py-3 t-lg outline-none transition-colors focus:border-fg"
                 />
               </label>
             </Reveal>
@@ -107,7 +107,7 @@ export function ContactPageForm() {
                 required
                 name="message"
                 rows={4}
-                className="mt-2 w-full resize-none border-b border-fg/30 bg-transparent py-3 text-xl outline-none focus:border-fg"
+                className="mt-2 w-full resize-none border-b border-fg/30 bg-transparent py-3 t-lg outline-none focus:border-fg"
               />
             </label>
           </Reveal>

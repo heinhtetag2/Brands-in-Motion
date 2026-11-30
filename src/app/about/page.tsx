@@ -21,11 +21,11 @@ type ProjectItem = { title: string; type: string; slug?: string; url?: string };
 
 /** A small labelled group of projects as outlined pills: name, type in grey, linking to the case study or the live product */
 function ProjectList({ label, items, className = "" }: { label: string; items: ProjectItem[]; className?: string }) {
-  const pill = "inline-flex items-baseline gap-2 rounded-full border border-fg/30 px-3 py-2 transition-colors duration-300";
+  const pill = "inline-flex items-baseline gap-[0.45em] rounded-full border border-fg/30 px-[0.8em] py-[0.5em] transition-colors duration-300";
   return (
     <div className={className}>
-      <p className="text-[0.62em] uppercase tracking-[0.06em] text-fg/65">{label}</p>
-      <ul className="mt-3 flex flex-wrap gap-2 text-[0.6em] leading-[1.3]">
+      <p className="text-sm uppercase tracking-[0.06em] text-fg/65">{label}</p>
+      <ul className="t-nav mt-3 flex flex-wrap gap-2">
         {items.map((pr) => {
           const line = (
             <>
@@ -123,12 +123,12 @@ export default function About() {
           {profile.services.map((sv, i) => (
             <Reveal key={sv.title} delay={i * 0.04}>
               <li className="flex gap-4">
-                <span className="w-[1.6em] shrink-0 pt-[0.3em] text-[0.55em] tabular-nums text-fg/50">
+                <span className="w-[2.2em] shrink-0 pt-[0.45em] text-sm tabular-nums text-fg/50">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div>
                   <p>{sv.title}</p>
-                  <p className="mt-1 text-[0.72em] leading-[1.35] text-fg/65">
+                  <p className="text-fg/65">
                     {sv.text}
                   </p>
                 </div>
@@ -143,17 +143,17 @@ export default function About() {
         <div className="[&>*+*]:mt-[2.6em] [&>*+*]:border-t [&>*+*]:border-fg/15 [&>*+*]:pt-[2.6em]">
           {profile.experience.map((e) => (
             <Reveal key={e.role + e.company}>
-              <p className="text-[0.62em] uppercase tracking-[0.06em] text-fg/65">
+              <p className="text-sm uppercase tracking-[0.06em] text-fg/65">
                 {e.period}
               </p>
-              <p className="mt-1">
+              <p className="mt-2">
                 {e.role}, {e.company}
               </p>
-              <p className="mt-2 text-[0.72em] leading-[1.35] text-fg/65">
+              <p className="mt-3 text-fg/65">
                 {e.text}
               </p>
               {/* One bullet list, evenly spaced: how the work is done first, then the short results */}
-              <ul className="mt-3 space-y-1 text-[0.72em] leading-[1.35]">
+              <ul className="mt-4 space-y-2">
                 {[...e.highlights, ...e.outcomes].map((h) => (
                   <li key={h} className="flex gap-2">
                     <span aria-hidden="true">–</span>
@@ -168,7 +168,7 @@ export default function About() {
                     <ProjectList label={e.webProjectsLabel ?? "On the web"} items={e.webProjects} className="mt-6" />
                   )}
                   {e.projectsNote && (
-                    <p className="mt-5 text-[0.6em] leading-[1.35] text-fg/65">{e.projectsNote}</p>
+                    <p className="t-nav mt-5 text-fg/65">{e.projectsNote}</p>
                   )}
                 </div>
               )}
@@ -181,10 +181,10 @@ export default function About() {
         <div className="space-y-[1.4em]">
           {Object.entries(profile.skills).map(([group, items]) => (
             <Reveal key={group}>
-              <p className="text-[0.62em] uppercase tracking-[0.06em] text-fg/65">
+              <p className="text-sm uppercase tracking-[0.06em] text-fg/65">
                 {group}
               </p>
-              <p className="mt-1 text-[0.8em] leading-[1.35]">
+              <p className="mt-2">
                 {items.join(" · ")}
               </p>
             </Reveal>
@@ -198,7 +198,7 @@ export default function About() {
             <Reveal key={name}>
               <li>
                 <p>{name}</p>
-                <p className="mt-1 text-[0.72em] leading-[1.35] text-fg/65">{use}</p>
+                <p className="text-fg/65">{use}</p>
               </li>
             </Reveal>
           ))}
