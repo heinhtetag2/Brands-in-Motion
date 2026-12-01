@@ -290,15 +290,15 @@ const scrollbookCase: QA[] = [
    DRAFT content written from the dashboard cover only. Replace every line once Hein shares the real story. */
 const lodgelyUX: UXCase = {
   role: "UX/UI Designer",
-  timeline: "Nov 2026",
+  timeline: "2 weeks, Mar 2026",
   platform: "Web app, desktop",
   tools: ["Claude", "Figma"],
   // Live prototype button hidden for now. To show it, add: prototype: { url: "https://…", label: "Live prototype" },
-  // Demo numbers (sample, not real user data yet): replace with real results
+  // What was delivered (design outcomes, not user metrics, since Lodgely hasn't launched)
   results: [
-    { value: "1 screen", label: "For arrivals, revenue and requests" },
-    { value: "-60%", label: "Time spent on the daily check-in" },
-    { value: "4 in 5", label: "Requests answered the same day" },
+    { value: "1", label: "Design system behind every screen" },
+    { value: "6", label: "Core screens built from the same parts" },
+    { value: "2 wks", label: "From first idea to full dashboard" },
   ],
 };
 
@@ -306,23 +306,17 @@ const lodgelyCase: QA[] = [
   {
     q: "The idea",
     a: [
-      "Whether it's a hotel, a guesthouse or a set of apartments, managers start every day jumping between bookings, payments and guest messages to answer simple questions: who's arriving, how are we doing, and what needs me right now.",
-      "Lodgely brings those answers onto one calm dashboard for every kind of property. Arrivals, departures, revenue, occupancy and pending requests sit together, so a manager can see the whole day at a glance and act on what matters first.",
+      "Whether it's a hotel, a guesthouse or a set of apartments, managers start every day jumping between bookings, payments and guest messages. Every tool looks and works differently, so even simple questions take too long: who's arriving, how are we doing, and what needs me right now.",
+      "Lodgely brings it all onto one calm dashboard, built on one design system from day one. The same tokens, components and patterns run through every screen, from the daily overview to reservations, rooms and payouts. Numbers, buttons and statuses always look and behave the same, so once you know one page, you know them all.",
     ],
-    quote: "The whole day at a glance, and the next step always clear.",
-  },
-  {
-    q: "How I built it",
-    a: [
-      "Dashboards get messy fast: every new number brings its own card, colour and spacing. So I started with the system, not the screens. Design tokens for colour, type and spacing, a small set of components, and short documentation for how each one is used.",
-      "With AI as a working partner, I explored layouts and copy quickly, then checked each idea against a manager's real morning. Because every screen is built from the same pieces, the dashboard feels like one product, and it's easy to grow.",
-    ],
+    quote: "Every booking, every guest, every property, all in one place.",
   },
   {
     q: "Outcome",
     side: "left",
     a: [
-      "Managers open Lodgely and know where they stand in seconds. Fewer tabs, fewer missed requests, and more time for the guests in front of them.",
+      "Managers open Lodgely and know where they stand in seconds. Because every screen speaks the same visual language, there's less to learn and fewer mistakes, and new features fit right in without breaking the whole.",
+      "The design system grew stronger with every screen: clearer rules, fewer one-off parts, and smooth, predictable interactions everywhere. For managers, that means an experience that simply flows, from the first click of the morning to the last one at night."
     ],
   },
 ];
@@ -335,7 +329,7 @@ const lodgelyFAQ: ProjectFAQ[] = [
   },
   {
     keys: ["problem", "why", "solve", "solves", "idea", "purpose", "goal"],
-    a: "Property managers usually jump between bookings, payments and guest messages just to understand their day. Lodgely brings the key numbers and the requests that need a decision onto one calm screen, so the next step is always clear.",
+    a: "Property managers usually jump between bookings, payments and guest messages just to understand their day. Lodgely brings the key numbers and the requests that need a decision onto one calm screen. It's built on one design system, so every page looks and works the same: once a manager knows one screen, they know them all.",
     next: ["How did you design Lodgely?", "What does the dashboard show?", "How can we work together?"],
   },
   {
@@ -409,7 +403,7 @@ export const posts: Post[] = raw.map(([title, label, category], i) => ({
     tags: ["Case Study", "Personal project", "Web app"],
     aliases: ["lodgely", "lodgley", "lodgely's"],
     faq: lodgelyFAQ,
-    sections: lodgelyCase, ux: lodgelyUX, hero: "/work/lodgely/walkthrough-v2-still.jpg", heroVideo: "/work/lodgely/walkthrough-v2.mp4", thumb: "/work/lodgely/walkthrough-v2-still.jpg", thumbVideo: "/work/lodgely/walkthrough-v2-card.mp4", reel: { src: "/work/lodgely/process-web.mp4", w: 2052, h: 1024, ratio: "16 / 9", poster: "/work/lodgely/process-poster.jpg", caption: "From goals to evolution: the steps behind every screen" } } : {}),
+    sections: lodgelyCase, ux: lodgelyUX, hero: "/work/lodgely/walkthrough-v2-still.jpg", heroVideo: "/work/lodgely/walkthrough-v2.mp4", thumb: "/work/lodgely/walkthrough-v2-still.jpg", thumbVideo: "/work/lodgely/walkthrough-v2-card.mp4", reel: { src: "/work/lodgely/process-web.mp4", w: 2052, h: 1024, ratio: "16 / 9", poster: "/work/lodgely/process-poster.jpg", caption: "From goals to evolution: the steps behind every screen" }, wide: { 0: { src: "/work/lodgely/lodgely-screens.png", w: 2160, h: 1536, alt: "Lodgely screens: home dashboard, reservations, room setup, payouts and calendar" } } } : {}),
   ...(slugify(title) === "circuit" ? { cover: "/work/circuit-showreel.webp" } : {}),
 }));
 
