@@ -10,7 +10,8 @@ import { easeExpo } from "./Reveal";
 
 const PANEL_W = 420;
 /** Display name of the assistant */
-export const LLM_NAME = `${site.name.replace(/\s+/g, "")}LLM`;
+/** The assistant's name: "Ask Hein". Honest in both keyword and AI modes. */
+export const ASSISTANT_NAME = `Ask ${site.name.split(" ")[0]}`;
 const suggestions = [`What does ${site.name} do?`, "What was the design process on your projects?", "How can we work together?"];
 
 const Ctx = createContext<{ open: boolean; toggle: () => void; askAbout: (selected: string) => void } | null>(null);
@@ -125,7 +126,7 @@ function Panel({ onClose, quote, onClearQuote }: { onClose: () => void; quote: s
   return (
     <motion.aside
       role="complementary"
-      aria-label={LLM_NAME}
+      aria-label={ASSISTANT_NAME}
       className="fixed inset-y-0 right-0 z-[58] flex w-full flex-col border-l border-line bg-bg text-fg sm:w-[420px]"
       initial={{ x: "100%" }}
       animate={{ x: 0 }}
@@ -133,7 +134,7 @@ function Panel({ onClose, quote, onClearQuote }: { onClose: () => void; quote: s
       transition={{ duration: 0.6, ease: easeExpo }}
     >
       <div className="flex h-[var(--header-h)] shrink-0 items-center justify-between px-6">
-        <p className="t-nav">{LLM_NAME}</p>
+        <p className="t-nav">{ASSISTANT_NAME}</p>
         <div className="flex items-center gap-1">
           <span className="group/hint relative">
           <button

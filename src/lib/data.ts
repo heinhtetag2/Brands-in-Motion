@@ -131,9 +131,9 @@ export type Post = {
   coverCaption?: string;
   /** Optional real image for the showreel block (a path under /public); otherwise animated art is used */
   cover?: string;
-  /** Other names visitors may use for the project (lowercase), so HeinHtetLLM recognises it */
+  /** Other names visitors may use for the project (lowercase), so Ask Hein recognises it */
   aliases?: string[];
-  /** HeinHtetLLM knowledge about the project, beyond what the page shows. `keys` are lowercase words that pick the answer. */
+  /** Ask Hein knowledge about the project, beyond what the page shows. `keys` are lowercase words that pick the answer. */
   faq?: ProjectFAQ[];
   /** UI/UX case-study details. When present the project page shows the facts and a live-prototype button. */
   ux?: UXCase;
@@ -213,7 +213,7 @@ const scrollbookUX: UXCase = {
   ],
 };
 
-/* What HeinHtetLLM knows about ScrollBook, written for visitors (third person, plain language).
+/* What Ask Hein knows about ScrollBook, written for visitors (third person, plain language).
    The first entry is the overview. Keep it honest: ScrollBook hasn't launched publicly yet. */
 const scrollbookFAQ: ProjectFAQ[] = [
   {
@@ -312,6 +312,13 @@ const lodgelyCase: QA[] = [
     quote: "The whole day at a glance, and the next step always clear.",
   },
   {
+    q: "How I built it",
+    a: [
+      "Dashboards get messy fast: every new number brings its own card, colour and spacing. So I started with the system, not the screens. Design tokens for colour, type and spacing, a small set of components, and short documentation for how each one is used.",
+      "With AI as a working partner, I explored layouts and copy quickly, then checked each idea against a manager's real morning. Because every screen is built from the same pieces, the dashboard feels like one product, and it's easy to grow.",
+    ],
+  },
+  {
     q: "Outcome",
     side: "left",
     a: [
@@ -329,7 +336,12 @@ const lodgelyFAQ: ProjectFAQ[] = [
   {
     keys: ["problem", "why", "solve", "solves", "idea", "purpose", "goal"],
     a: "Property managers usually jump between bookings, payments and guest messages just to understand their day. Lodgely brings the key numbers and the requests that need a decision onto one calm screen, so the next step is always clear.",
-    next: ["What does the dashboard show?", "Show me more projects", "How can we work together?"],
+    next: ["How did you design Lodgely?", "What does the dashboard show?", "How can we work together?"],
+  },
+  {
+    keys: ["design system", "system", "tokens", "token", "components", "component", "documentation", "docs", "process", "how", "built", "build", "ai", "consistent", "consistency"],
+    a: "Hein started Lodgely with the design system before any screens: design tokens for colour, type and spacing, a small set of reusable components, and short documentation for how each is used. Hein used AI as a working partner to explore layouts and copy quickly, then checked each idea against what a manager really needs each morning. Because every screen is built from the same pieces, the whole dashboard stays consistent and is easy to extend. The video on the case study page walks through that system.",
+    next: ["What problem does Lodgely solve?", "Tell me about ScrollBook", "How can we work together?"],
   },
 ];
 
@@ -392,12 +404,12 @@ export const posts: Post[] = raw.map(([title, label, category], i) => ({
   ...(slugify(title) === "lodgely-every-property-one-dashboard" ? {
     intro: [
       "Lodgely is an all-in-one dashboard for hotels and other properties, from guesthouses to apartments. It gives managers their whole day on one screen: who's arriving, how the property is performing, and which requests need a decision.",
-      "I designed it from the first idea to the final screens, including the brand and its visual identity, with one goal: make running any property feel calm and clear.",
+      "I designed it from the first idea to the final screens. Before drawing a single page, I set up a design system, so every screen stays consistent and every decision stays aligned with what managers really need.",
     ],
     tags: ["Case Study", "Personal project", "Web app"],
     aliases: ["lodgely", "lodgley", "lodgely's"],
     faq: lodgelyFAQ,
-    sections: lodgelyCase, ux: lodgelyUX, hero: "/work/lodgely/walkthrough-v2-still.jpg", heroVideo: "/work/lodgely/walkthrough-v2.mp4", thumb: "/work/lodgely/walkthrough-v2-still.jpg", thumbVideo: "/work/lodgely/walkthrough-v2-card.mp4", cover: "/work/lodgely/phone-requests.jpg", coverCaption: "Booking requests on mobile" } : {}),
+    sections: lodgelyCase, ux: lodgelyUX, hero: "/work/lodgely/walkthrough-v2-still.jpg", heroVideo: "/work/lodgely/walkthrough-v2.mp4", thumb: "/work/lodgely/walkthrough-v2-still.jpg", thumbVideo: "/work/lodgely/walkthrough-v2-card.mp4", reel: { src: "/work/lodgely/process-web.mp4", w: 2052, h: 1024, ratio: "16 / 9", poster: "/work/lodgely/process-poster.jpg", caption: "From goals to evolution: the steps behind every screen" } } : {}),
   ...(slugify(title) === "circuit" ? { cover: "/work/circuit-showreel.webp" } : {}),
 }));
 

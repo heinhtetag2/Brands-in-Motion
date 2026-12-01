@@ -10,7 +10,7 @@ import {
 } from "motion/react";
 import { useEffect, useState } from "react";
 import { findMenu, site } from "@/lib/data";
-import { EscKey, LLM_NAME, ShortcutHint, useAIPanel } from "./AIPanel";
+import { EscKey, ASSISTANT_NAME, ShortcutHint, useAIPanel } from "./AIPanel";
 import { useCart } from "./Cart";
 import { easeExpo } from "./Reveal";
 
@@ -206,7 +206,7 @@ export function Header() {
       </button>
 
       {/* Hover hint with the keyboard shortcut (desktop only; hidden while the welcome tip shows) */}
-      {!tip && <ShortcutHint label={ai.open ? `Close ${LLM_NAME}` : `Ask ${LLM_NAME}`} className="top-[calc(100%+10px)] text-[12px]" />}
+      {!tip && <ShortcutHint label={ai.open ? "Close" : ASSISTANT_NAME} className="top-[calc(100%+10px)] text-[12px]" />}
 
       <AnimatePresence>
         {tip && !ai.open && (
@@ -240,7 +240,7 @@ export function Header() {
                 <path d="M6 6l12 12M18 6 6 18" />
               </svg>
             </button>
-            <p className="pr-5 font-medium">Ask my AI ✦</p>
+            <p className="pr-5 font-medium">{ASSISTANT_NAME} ✦</p>
             <p className="mt-1 opacity-75">
               Curious about my work, skills or how to hire me? Ask here and get
               an answer straight away.

@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { LLM_NAME, useAIPanel } from "./AIPanel";
+import { ASSISTANT_NAME, useAIPanel } from "./AIPanel";
 import { easeExpo } from "./Reveal";
 
 type Pos = { x: number; y: number; below: boolean; text: string };
@@ -68,7 +68,7 @@ export function SelectionAsk() {
           <svg viewBox="0 0 24 24" className="size-[14px]" fill="currentColor" aria-hidden="true">
             <path d="M12 2c.4 4.6 2.4 6.6 7 7-4.6.4-6.6 2.4-7 7-.4-4.6-2.4-6.6-7-7 4.6-.4 6.6-2.4 7-7Zm7 11c.2 2.3 1.2 3.3 3.5 3.5-2.3.2-3.3 1.2-3.5 3.5-.2-2.3-1.2-3.3-3.5-3.5 2.3-.2 3.3-1.2 3.5-3.5Z" />
           </svg>
-          Ask {LLM_NAME}
+          {ASSISTANT_NAME}
         </motion.button>
       )}
     </AnimatePresence>
